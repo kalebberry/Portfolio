@@ -5,46 +5,24 @@ interface Props {
   title: string;
   description?: string;
   theme?: "light" | "dark";
-  concept?:
-    | "selector"
-    | "editorial"
-    | "atmospheric"
-    | "artbook"
-    | "editorial-monograph"
-    | "editorial-fieldguide"
-    | "editorial-tactical"
-    | "study-01"
-    | "study-02"
-    | "study-03"
-    | "study-04"
-    | "study-05"
-    | "study-06";
 }
 
 const {
   title,
-  description = "Kaleb Berry — Frontend Engineer. Creative exploration prototypes for KalebBerry.com.",
+  description = "Kaleb Berry — Frontend Engineer.",
   theme = "light",
-  concept = "selector",
 } = Astro.props;
 ---
 <!doctype html>
-<html lang="en" data-theme={theme} data-concept={concept}>
+<html lang="en" data-theme={theme}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
     <title>{title}</title>
   </head>
-  <body class={`concept-${concept}`}>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+  <body>
     <slot />
   </body>
 </html>
