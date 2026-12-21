@@ -1,0 +1,350 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  identity,
+  selectedProjects,
+  experience,
+  about,
+  contact,
+} from "../../data/portfolio";
+
+const vaelis = selectedProjects.find((p) => p.id === "vaelis")!;
+const kangae = selectedProjects.find((p) => p.id === "kangae")!;
+---
+
+<BaseLayout
+  title="Kaleb Berry — Frontend Engineer (Concept A · The Editorial)"
+  description="Concept A: Architectural editorial portfolio prototype for Kaleb Berry, Frontend Engineer."
+  theme="light"
+  concept="editorial"
+>
+  <header class="ed-header">
+    <div class="vl-container" container-type="wide">
+      <div class="ed-header__inner">
+        <a class="ed-brand" href="#top">
+          <span class="ed-brand__name">{identity.name}</span>
+          <span class="ed-brand__role">{identity.role}</span>
+        </a>
+        <nav class="ed-nav" aria-label="Primary">
+          <a href="#work">Selected Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+          <a href={identity.primaryActions.resume.href} target="_blank" rel="noopener noreferrer">
+            Résumé ↗
+          </a>
+          <a class="ed-nav__back" href="/">All Concepts</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="ed-hero" id="top" aria-labelledby="ed-hero-heading">
+      <div class="vl-container" container-type="wide">
+        <div class="vl-composition" vl-collapse="md">
+          <div class="vl-grid ed-hero__grid" vl-cols="12">
+            <div class="ed-hero__copy" vl-col-span="5">
+              <span class="ed-eyebrow">{identity.role}</span>
+              <h1 class="ed-hero__title" id="ed-hero-heading">
+                Where structure meets <em>expression.</em>
+              </h1>
+              {identity.introParagraphs.map((paragraph) => (
+                <p class="ed-hero__lead">{paragraph}</p>
+              ))}
+              <div class="ed-hero__actions">
+                <a class="ed-btn ed-btn--primary" href={identity.primaryActions.work.href}>
+                  {identity.primaryActions.work.label} <span aria-hidden="true">→</span>
+                </a>
+                <a
+                  class="ed-btn ed-btn--secondary"
+                  href={identity.primaryActions.resume.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {identity.primaryActions.resume.label} <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <div class="ed-hero__meta">
+                <span>Kansas City Metropolitan Area</span>
+                <span>Design Systems · Accessibility · Composition</span>
+              </div>
+            </div>
+
+            <figure class="ed-hero__media" vl-col-span="7">
+              <div class="ed-hero__frame" vl-ratio="4/3">
+                <img
+                  src="/images/editorial-hero.jpg"
+                  alt="Minimalist Japanese-inspired concrete, cedar wood, and glass courtyard pavilion in soft morning light"
+                  width="1408"
+                  height="768"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="ed-caption">
+                <span>Architectural Study · Light &amp; Proportion</span>
+                <span>Concept A — Editorial</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ed-section" id="work" aria-labelledby="ed-work-heading">
+      <div class="vl-container" container-type="wide">
+        <header class="ed-section-head">
+          <div>
+            <span class="ed-eyebrow">Selected Work</span>
+            <h2 class="ed-section-title" id="ed-work-heading">Systems built for clarity and craft.</h2>
+          </div>
+          <span class="ed-section-index">02 Featured Works</span>
+        </header>
+
+        <article class="vl-composition ed-reveal" vl-collapse="md" aria-labelledby="ed-vaelis-heading">
+          <div class="vl-grid ed-feature" vl-cols="12">
+            <div vl-col-span="5">
+              <p class="ed-feature__meta">{vaelis.index} / {vaelis.category}</p>
+              <h3 class="ed-feature__title" id="ed-vaelis-heading">{vaelis.name}</h3>
+              <p class="ed-feature__desc">{vaelis.description}</p>
+              <ul class="ed-spec-list">
+                {vaelis.highlights.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <div class="ed-links">
+                {vaelis.websiteUrl && (
+                  <a
+                    class="ed-text-link"
+                    href={vaelis.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Visit Vaelis <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                <a
+                  class="ed-text-link"
+                  href={vaelis.repositoryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Source Repository <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div vl-col-span="6" vl-offset="6">
+              <div class="ed-plate" aria-label="Vaelis four-pillar architecture diagram">
+                <div class="ed-plate__header">
+                  <span>Spatial Architecture · Core v0.3.0</span>
+                  <span>@layer vl-grid · 0 KB JS</span>
+                </div>
+                <div class="ed-vaelis-blueprint">
+                  <div class="ed-vaelis-cell">
+                    <span class="ed-vaelis-cell__code">01 · .vl-grid</span>
+                    <span class="ed-vaelis-cell__title">CSS Grid</span>
+                    <span class="ed-vaelis-cell__note">Intrinsic auto-fit or explicit 1–16 track architecture with offsets.</span>
+                  </div>
+                  <div class="ed-vaelis-cell">
+                    <span class="ed-vaelis-cell__code">02 · .vl-flex-grid</span>
+                    <span class="ed-vaelis-cell__title">Flexbox Flow</span>
+                    <span class="ed-vaelis-cell__note">Gutter-aware proportional flow preserving deliberate negative space.</span>
+                  </div>
+                  <div class="ed-vaelis-cell">
+                    <span class="ed-vaelis-cell__code">03 · vl-subgrid</span>
+                    <span class="ed-vaelis-cell__title">Subgrid</span>
+                    <span class="ed-vaelis-cell__note">Shared row and column alignment across nested semantic subtrees.</span>
+                  </div>
+                  <div class="ed-vaelis-cell">
+                    <span class="ed-vaelis-cell__code">04 · .vl-composition</span>
+                    <span class="ed-vaelis-cell__title">Container Queries</span>
+                    <span class="ed-vaelis-cell__note">Component responsiveness governed by container inline-size.</span>
+                  </div>
+                </div>
+                <div class="ed-vaelis-bar" aria-hidden="true">
+                  <span>span 5 · Editorial</span>
+                  <span>offset · Yohaku</span>
+                  <span>span 4 · Plate</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="ed-section ed-section--tinted" aria-labelledby="ed-kangae-heading">
+      <div class="vl-container" container-type="wide">
+        <article class="vl-composition ed-reveal" vl-collapse="md">
+          <div class="vl-grid ed-feature" vl-cols="12">
+            <div vl-col-span="5">
+              <div class="ed-kangae-plate" aria-label="Kangae protocol dialogue example">
+                <div class="ed-plate__header">
+                  <span>Field Note · {kangae.japaneseLabel} Protocol</span>
+                  <span>.kangae/</span>
+                </div>
+                <div class="ed-dialogue-turn">
+                  <span class="ed-dialogue-turn__role">Engineer</span>
+                  <p>Can you help me understand why this component rerenders?</p>
+                </div>
+                <div class="ed-dialogue-turn">
+                  <span class="ed-dialogue-turn__role">Kangae-Aligned Assistance</span>
+                  <p>Let's trace what changes first. Which prop or state value do you think triggers the render?</p>
+                </div>
+                <div class="ed-kangae-modes" aria-label="Adaptive contexts">
+                  <span>Build</span>
+                  <span>Study</span>
+                  <span>Review</span>
+                  <span>Reflect</span>
+                </div>
+              </div>
+            </div>
+
+            <div vl-col-span="6" vl-offset="6">
+              <p class="ed-feature__meta">{kangae.index} / {kangae.category}</p>
+              <h3 class="ed-feature__title" id="ed-kangae-heading">
+                {kangae.name} <span lang="ja" style="font-weight:400; color:var(--ed-olive);">— {kangae.japaneseLabel}</span>
+              </h3>
+              {kangae.headline && <p class="ed-feature__subhead">{kangae.headline}</p>}
+              <p class="ed-feature__desc">{kangae.description}</p>
+              <ul class="ed-spec-list">
+                {kangae.highlights.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <div class="ed-links">
+                <a
+                  class="ed-text-link"
+                  href={kangae.repositoryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Explore Kangae on GitHub <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="ed-section" id="experience" aria-labelledby="ed-exp-heading">
+      <div class="vl-container" container-type="wide">
+        <header class="ed-section-head">
+          <div>
+            <span class="ed-eyebrow">Professional Experience</span>
+            <h2 class="ed-section-title" id="ed-exp-heading">{experience.heading}</h2>
+          </div>
+          <span class="ed-section-index">Career Index</span>
+        </header>
+
+        <p class="ed-exp-intro">{experience.intro}</p>
+
+        <article class="ed-exp-featured ed-reveal">
+          <div class="vl-composition" vl-collapse="md">
+            <div class="vl-grid" vl-cols="12">
+              <div vl-col-span="4">
+                <span class="ed-eyebrow">{experience.featured.status}</span>
+                <h3 class="ed-exp-featured__org">{experience.featured.company}</h3>
+                <p class="ed-exp-featured__role">{experience.featured.role}</p>
+              </div>
+              <div vl-col-span="7" vl-offset="5">
+                <p>{experience.featured.summary}</p>
+                <ul class="ed-exp-bullets">
+                  {experience.featured.highlights?.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="ed-exp-previous ed-reveal">
+          <div class="vl-composition" vl-collapse="md">
+            <div class="vl-grid" vl-cols="3">
+              {experience.previous.map((item) => (
+                <article class="ed-exp-card" vl-subgrid="rows" vl-row-span="3">
+                  <h3>{item.company}</h3>
+                  <span class="ed-exp-card__role">{item.role ?? "Previous Experience"}</span>
+                  <p>{item.summary}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ed-section" id="about" aria-labelledby="ed-about-heading">
+      <div class="vl-container" container-type="wide">
+        <div class="vl-composition ed-reveal" vl-collapse="md">
+          <div class="vl-grid" vl-cols="12">
+            <div class="ed-about-copy" vl-col-span="6">
+              <span class="ed-eyebrow">About</span>
+              <h2 class="ed-section-title" id="ed-about-heading" style="margin-block: 0.75rem 1.75rem;">
+                {about.heading}
+              </h2>
+              {about.paragraphs.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+            </div>
+
+            <div vl-col-span="4" vl-offset="custom" style="--vl-offset: 8;">
+              <figure class="ed-portrait-plate">
+                <div class="ed-portrait-plate__frame">
+                  <span class="ed-portrait-plate__code">Portrait Plate · 01</span>
+                  <p class="ed-portrait-plate__note">{about.portraitPlaceholder.note}</p>
+                </div>
+                <figcaption class="ed-caption">
+                  <span>{about.portraitPlaceholder.label}</span>
+                  <span>Kansas City</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ed-footer" id="contact" aria-labelledby="ed-contact-heading">
+    <div class="vl-container" container-type="wide">
+      <div class="vl-composition" vl-collapse="md">
+        <div class="vl-grid" vl-cols="12">
+          <div vl-col-span="5">
+            <span class="ed-eyebrow">Contact</span>
+            <h2 class="ed-section-title" id="ed-contact-heading" style="margin-block: 0.75rem 1.25rem;">
+              {contact.heading}
+            </h2>
+            <p class="ed-hero__lead">{contact.copy}</p>
+          </div>
+
+          <div vl-col-span="6" vl-offset="6">
+            <ul class="ed-contact-list">
+              {contact.links.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    target={link.external ? "_blank" : undefined}
+                    rel={link.external ? "noopener noreferrer" : undefined}
+                  >
+                    <span class="ed-contact-list__label">{link.label}</span>
+                    <span class="ed-contact-list__value">{link.displayValue} ↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="ed-colophon">
+        <span>Kaleb Berry · Frontend Engineer</span>
+        <span>Concept A — The Editorial · KalebBerry.com 2027 Exploration</span>
+      </div>
+    </div>
+  </footer>
+</BaseLayout>

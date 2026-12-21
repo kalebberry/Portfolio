@@ -1,7 +1,17 @@
-# Vaelis Core provenance
+# Vaelis Core & Agent Skill Provenance
 
-Source: https://github.com/kalebberry/Vaelis/blob/d99f90bb4aff51a6fb73ac2795b72fac685c4f76/src/styles/vaelis.css
+## Vaelis Core (v0.3.0)
+- **Source:** https://github.com/kalebberry/Vaelis (release tag `v0.3.0`, commit `9f87188fa2ae14520778ebc7d695912ec1f36fe0`)
+- **Artifact:** `vaelis.css` (from official release downloads)
+- **SHA-256:** `9f64b133c826fcd8b604b5939f6fd39319a63b9180e0019b77767d4c635782ed`
+- **Expected LF Git blob SHA-1:** `b5c6bfd41140ce72a54a0ee2f6a0c5a8b0d74146`
+- **License:** MIT (preserved in `src/styles/vendors/VAELIS-LICENSE`)
 
-Pinned upstream commit: `d99f90bb4aff51a6fb73ac2795b72fac685c4f76` (post-rebrand main; not a release tag).
+## Vaelis Consumer Markup Validator (v0.3.0)
+- **Artifact:** `scripts/vaelis-validate.mjs` (copied from Vaelis `v0.3.0` downloads)
+- **Usage:** `node scripts/vaelis-validate.mjs dist`
 
-Expected LF Git blob SHA-1: `906046edfedbda0522866abefce962085358cb6e`. The architecture test checks the Git blob hash of the LF-normalized UTF-8 source. Preserve the upstream MIT license in `src/styles/vendors/VAELIS-LICENSE` and update the pin and hash only with an intentional upgrade. The optional Agent Skill is independent of the runtime CSS.
+## Vaelis Agent Skill (v0.2.0)
+- **Source:** https://github.com/kalebberry/Vaelis (release tag `skill-v0.2.0`, commit `96ec55e07a4d1cf89a473a77fdc488d778319dd6`)
+- **Installed path (Google Antigravity project scope):** `.agents/skills/vaelis/`
+- **Compatibility:** Vaelis Core `v0.3.0`

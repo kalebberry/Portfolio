@@ -1,9 +1,130 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { heroStudies, editorialPrototypes, prototypes } from "../data/portfolio";
 ---
-<BaseLayout title="Eien Starter" description="A foundation for your next website.">
-  <main class="vl-container vl-flow" style="padding-block: var(--space-64);">
-    <h1 class="fs-step-5">Eien Starter</h1>
-    <p>Start building your website here.</p>
+
+<BaseLayout
+  title="KalebBerry.com 2027 — Hero Composition Studies & Prototypes"
+  description="Local creative exploration workspace featuring six radically different hero composition studies alongside preserved homepage prototypes."
+  theme="light"
+  concept="selector"
+>
+  <header class="sel-header">
+    <div class="vl-container" container-type="wide">
+      <span class="sel-kicker">Creative Direction Reset · KalebBerry.com 2027</span>
+      <h1 class="sel-title">Hero Composition Studies</h1>
+      <p class="sel-lead">
+        Six radically different hero composition studies combining Japanese editorial graphic design with independent game website art direction—no split-hero templates, zero homepage filler. All six prior homepage prototypes are preserved below for comparison.
+      </p>
+    </div>
+  </header>
+
+  <main class="sel-main" id="main-content">
+    <div class="vl-container" container-type="wide">
+      <section aria-labelledby="studies-heading">
+        <span class="sel-kicker" id="studies-heading" style="margin-block-end: 1.25rem;">
+          Round 3 · Six Hero Composition Studies (01–06)
+        </span>
+        <div class="vl-composition" vl-collapse="md">
+          <div class="vl-grid sel-grid" vl-cols="3">
+            {heroStudies.map((study) => (
+              <article class="sel-card" vl-subgrid="rows" vl-row-span="2">
+                <a class="sel-card__preview" href={study.href} vl-ratio="16/9" aria-label={`Open ${study.title}`}>
+                  <img
+                    src={study.previewImage}
+                    alt={`Desktop preview of ${study.title}`}
+                    width="1440"
+                    height="900"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </a>
+                <div class="sel-card__body">
+                  <span class="sel-card__meta">{study.reference}</span>
+                  <h2 class="sel-card__title">{study.title}</h2>
+                  <p class="sel-card__summary">{study.summary}</p>
+                  <a class="sel-card__cta" href={study.href}>
+                    Open Study {study.number} <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="round-2-heading" style="margin-block-start: 3.5rem; padding-block-start: 2.5rem; border-block-start: 1px solid var(--sel-border);">
+        <span class="sel-kicker" id="round-2-heading" style="margin-block-end: 1.25rem;">
+          Preserved Archive · Round 2 Editorial Prototypes (Concepts D–F)
+        </span>
+        <div class="vl-composition" vl-collapse="md">
+          <div class="vl-grid sel-grid" vl-cols="3">
+            {editorialPrototypes.map((proto) => (
+              <article class="sel-card" vl-subgrid="rows" vl-row-span="2">
+                <a class="sel-card__preview" href={proto.href} vl-ratio="16/9" aria-label={`Open ${proto.title}`}>
+                  <img
+                    src={proto.previewImage}
+                    alt={`Desktop preview of ${proto.title}`}
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <div class="sel-card__body">
+                  <span class="sel-card__meta">{proto.direction}</span>
+                  <h2 class="sel-card__title">{proto.title}</h2>
+                  <p class="sel-card__summary">{proto.summary}</p>
+                  <a class="sel-card__cta" href={proto.href}>
+                    Open Concept {proto.letter} <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="round-1-heading" style="margin-block-start: 3.5rem; padding-block-start: 2.5rem; border-block-start: 1px solid var(--sel-border);">
+        <span class="sel-kicker" id="round-1-heading" style="margin-block-end: 1.25rem;">
+          Preserved Archive · Round 1 Prototypes (Concepts A–C)
+        </span>
+        <div class="vl-composition" vl-collapse="md">
+          <div class="vl-grid sel-grid" vl-cols="3">
+            {prototypes.map((proto) => (
+              <article class="sel-card" vl-subgrid="rows" vl-row-span="2">
+                <a class="sel-card__preview" href={proto.href} vl-ratio="16/9" aria-label={`Open ${proto.title}`}>
+                  <img
+                    src={proto.previewImage}
+                    alt={`Desktop preview of ${proto.title}`}
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <div class="sel-card__body">
+                  <span class="sel-card__meta">{proto.direction}</span>
+                  <h2 class="sel-card__title">{proto.title}</h2>
+                  <p class="sel-card__summary">{proto.summary}</p>
+                  <a class="sel-card__cta" href={proto.href}>
+                    Open Concept {proto.letter} <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
+
+  <footer class="sel-footer">
+    <div class="vl-container" container-type="wide">
+      <div class="sel-footer__inner">
+        <span>Foundation: Eien Website Starter + Vaelis Core v0.3.0 + Agent Skill v0.2.0</span>
+        <span>Shared Content Model: src/data/portfolio.ts</span>
+      </div>
+    </div>
+  </footer>
 </BaseLayout>

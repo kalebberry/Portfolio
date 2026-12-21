@@ -1,0 +1,332 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  identity,
+  selectedProjects,
+  experience,
+  about,
+  contact,
+} from "../../data/portfolio";
+
+const vaelis = selectedProjects.find((p) => p.id === "vaelis")!;
+const kangae = selectedProjects.find((p) => p.id === "kangae")!;
+---
+
+<BaseLayout
+  title="Kaleb Berry — Editorial Tactical (Concept F)"
+  description="Concept F: Wuthering Waves × Hagiwara precision editorial magazine HUD prototype for Kaleb Berry."
+  theme="light"
+  concept="editorial-tactical"
+>
+  <header class="et-header">
+    <div class="vl-container" container-type="wide">
+      <div class="et-header__inner">
+        <a class="et-brand" href="#top">
+          <span class="et-brand__badge">KB</span>
+          <span class="et-brand__name">{identity.name}</span>
+        </a>
+        <nav class="et-nav" aria-label="Primary">
+          <a href="#work">01 // Work</a>
+          <a href="#experience">02 // Experience</a>
+          <a href="#about">03 // About</a>
+          <a href="#contact">04 // Contact</a>
+          <a href={identity.primaryActions.resume.href} target="_blank" rel="noopener noreferrer">Résumé ↗</a>
+          <a href="/">All Concepts</a>
+        </nav>
+        <span class="et-coord">KC.US // 39.09°N</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="et-hero" id="top" aria-labelledby="et-hero-heading">
+      <div class="vl-container" container-type="wide">
+        <div class="vl-composition" vl-collapse="md">
+          <div class="vl-grid et-hero__grid" vl-cols="12">
+            <div vl-col-span="6" style="display:flex; flex-direction:column; justify-content:center;">
+              <span class="et-tag-bar">NO.00 // {identity.role}</span>
+              <h1 class="et-hero__title" id="et-hero-heading">
+                Where structure meets <em>expression.</em>
+              </h1>
+              {identity.introParagraphs.map((paragraph) => (
+                <p class="et-hero__copy">{paragraph}</p>
+              ))}
+              <div class="et-actions">
+                <a class="et-btn et-btn--cobalt" href={identity.primaryActions.work.href}>
+                  {identity.primaryActions.work.label} →
+                </a>
+                <a
+                  class="et-btn et-btn--dark"
+                  href={identity.primaryActions.resume.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {identity.primaryActions.resume.label} ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="et-hero__media" vl-col-span="6">
+              <figure class="et-hero__frame" vl-ratio="4/3">
+                <img
+                  src="/images/artbook-study.jpg"
+                  alt="High-contrast architectural study of Japanese kawara roof tiles framed by pine foliage"
+                  width="1280"
+                  height="960"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </figure>
+              <div class="et-hero__telemetry">
+                <span>DISCIPLINE: DESIGN SYSTEMS · ACCESSIBILITY · UI</span>
+                <span>CONCEPT F // TACTICAL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="et-section" id="work" aria-labelledby="et-work-heading">
+      <div class="vl-container" container-type="wide">
+        <header class="et-section-head">
+          <div>
+            <span class="et-tag-bar">SECTION 01 // SELECTED WORK</span>
+            <h2 class="et-section-title" id="et-work-heading">System Dossiers</h2>
+          </div>
+          <span style="font-family:var(--et-mono); font-size:0.72rem; color:var(--et-ink-soft); text-transform:uppercase;">
+            INDEX: 02 FEATURED WORKS
+          </span>
+        </header>
+
+        <article class="et-dossier et-reveal" aria-labelledby="et-vaelis-heading">
+          <div class="et-dossier__bar">
+            <div>
+              <span class="et-dossier__num">01</span>
+              <span class="et-dossier__cat">{vaelis.category}</span>
+            </div>
+            <span class="et-dossier__cat">CORE v0.3.0 · @LAYER VL-GRID</span>
+          </div>
+          <div class="et-dossier__body">
+            <div class="vl-composition" vl-collapse="md">
+              <div class="vl-grid" vl-cols="12" style="align-items: center;">
+                <div vl-col-span="5">
+                  <h3 class="et-dossier__title" id="et-vaelis-heading">{vaelis.name}</h3>
+                  <p style="color: var(--et-ink-soft);">{vaelis.description}</p>
+                  <ul class="et-matrix">
+                    {vaelis.highlights.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                  <div class="et-link-bar">
+                    {vaelis.websiteUrl && (
+                      <a
+                        class="et-tactical-link"
+                        href={vaelis.websiteUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Visit Vaelis ↗
+                      </a>
+                    )}
+                    <a
+                      class="et-tactical-link"
+                      href={vaelis.repositoryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      GitHub Repository ↗
+                    </a>
+                  </div>
+                </div>
+                <div vl-col-span="7">
+                  <figure class="et-dossier__plate" vl-ratio="16/9">
+                    <img
+                      src="/images/vaelis-plate.jpg"
+                      alt="Architectural drafting table with ivory paper, vellum overlays, fine ink grid lines, brass ruler, and shoji lattice shadows"
+                      width="1408"
+                      height="768"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="et-dossier et-reveal" aria-labelledby="et-kangae-heading">
+          <div class="et-dossier__bar">
+            <div>
+              <span class="et-dossier__num">02</span>
+              <span class="et-dossier__cat">{kangae.category}</span>
+            </div>
+            <span class="et-dossier__cat">PORTABLE .KANGAE/ · BUILD / STUDY / REVIEW</span>
+          </div>
+          <div class="et-dossier__body">
+            <div class="vl-composition" vl-collapse="md">
+              <div class="vl-grid" vl-cols="12" style="align-items: center;">
+                <div vl-col-span="7">
+                  <figure class="et-dossier__plate" vl-ratio="16/9">
+                    <img
+                      src="/images/kangae-plate.jpg"
+                      alt="Minimalist Japanese studio desk in afternoon light with an open sketchbook, fountain pen, tea cup, and river stone"
+                      width="1408"
+                      height="768"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                </div>
+                <div vl-col-span="5">
+                  <h3 class="et-dossier__title" id="et-kangae-heading">
+                    {kangae.name} <span lang="ja" style="font-family:var(--et-serif); font-weight:500; color:var(--et-cobalt);">— {kangae.japaneseLabel}</span>
+                  </h3>
+                  {kangae.headline && (
+                    <p style="font-family:var(--et-serif); font-style:italic; font-size:1.35rem; color:var(--et-cobalt); margin-block-end:0.65rem;">
+                      {kangae.headline}
+                    </p>
+                  )}
+                  <p style="color: var(--et-ink-soft);">{kangae.description}</p>
+                  <ul class="et-matrix">
+                    {kangae.highlights.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                  <div class="et-link-bar">
+                    <a
+                      class="et-tactical-link"
+                      href={kangae.repositoryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Explore Kangae on GitHub ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="et-section et-section--alt" id="experience" aria-labelledby="et-exp-heading">
+      <div class="vl-container" container-type="wide">
+        <header class="et-section-head">
+          <div>
+            <span class="et-tag-bar">SECTION 02 // PROFESSIONAL EXPERIENCE</span>
+            <h2 class="et-section-title" id="et-exp-heading">{experience.heading}</h2>
+          </div>
+        </header>
+
+        <p style="color: var(--et-ink-soft); max-inline-size: 60ch; margin-block-end: 2rem;">
+          {experience.intro}
+        </p>
+
+        <article class="et-exp-card et-reveal">
+          <div class="vl-composition" vl-collapse="md">
+            <div class="vl-grid" vl-cols="12">
+              <div vl-col-span="4">
+                <span class="et-tag-bar">{experience.featured.status}</span>
+                <h3 style="font-family:var(--et-display); font-size:clamp(1.6rem, 2.5vw, 2.15rem); font-weight:700; margin-block:0.55rem 0.35rem;">
+                  {experience.featured.company}
+                </h3>
+                <p style="font-family:var(--et-mono); font-size:0.74rem; color:var(--et-ink-soft); text-transform:uppercase;">
+                  {experience.featured.role}
+                </p>
+              </div>
+              <div vl-col-span="7" vl-offset="5">
+                <p>{experience.featured.summary}</p>
+                <ul class="et-exp-bullets">
+                  {experience.featured.highlights?.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="vl-composition et-reveal" vl-collapse="md">
+          <div class="vl-grid" vl-cols="3">
+            {experience.previous.map((item) => (
+              <article class="et-prior-box" vl-subgrid="rows" vl-row-span="3">
+                <span style="font-family:var(--et-mono); font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--et-cobalt);">
+                  {item.role ?? "Previous Experience"}
+                </span>
+                <h3>{item.company}</h3>
+                <p style="font-size:0.92rem; color:var(--et-ink-soft);">{item.summary}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="et-section" id="about" aria-labelledby="et-about-heading">
+      <div class="vl-container" container-type="wide">
+        <div class="vl-composition et-reveal" vl-collapse="md">
+          <div class="vl-grid" vl-cols="12">
+            <div class="et-about-copy" vl-col-span="6">
+              <span class="et-tag-bar">SECTION 03 // ABOUT</span>
+              <h2 class="et-section-title" id="et-about-heading" style="margin-block: 0.6rem 1.5rem;">
+                {about.heading}
+              </h2>
+              {about.paragraphs.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+            </div>
+            <div vl-col-span="4" vl-offset="custom" style="--vl-offset: 8;">
+              <figure class="et-portrait-plate">
+                <div class="et-portrait-plate__box">
+                  <span style="display:block; font-family:var(--et-mono); font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--et-cobalt); margin-block-end:0.5rem;">
+                    PORTRAIT PLATE // PENDING
+                  </span>
+                  <p style="font-size:0.88rem; color:var(--et-ink-soft); max-inline-size:30ch; margin-inline:auto;">
+                    {about.portraitPlaceholder.note}
+                  </p>
+                </div>
+                <figcaption style="font-family:var(--et-mono); font-size:0.68rem; color:var(--et-ink-soft); margin-block-start:0.75rem; text-transform:uppercase;">
+                  {about.portraitPlaceholder.label}
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="et-footer" id="contact" aria-labelledby="et-contact-heading">
+    <div class="vl-container" container-type="wide">
+      <span class="et-tag-bar" style="color: var(--et-cobalt-bright);">SECTION 04 // CONNECT</span>
+      <h2 class="et-section-title" id="et-contact-heading" style="color: #ffffff; margin-block: 0.6rem 0.85rem;">
+        {contact.heading}
+      </h2>
+      <p style="color: #c2c8cf; max-inline-size: 54ch;">{contact.copy}</p>
+
+      <div class="et-contact-grid">
+        {contact.links.map((link) => (
+          <a
+            class="et-contact-item"
+            href={link.href}
+            target={link.external ? "_blank" : undefined}
+            rel={link.external ? "noopener noreferrer" : undefined}
+          >
+            <span style="font-family:var(--et-mono); font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--et-cobalt-bright);">
+              {link.label}
+            </span>
+            <span style="font-size:0.95rem; overflow-wrap:anywhere;">{link.displayValue} ↗</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="et-colophon">
+        <span>Kaleb Berry · Frontend Engineer</span>
+        <span>Concept F — Editorial Tactical · KalebBerry.com 2027</span>
+      </div>
+    </div>
+  </footer>
+</BaseLayout>

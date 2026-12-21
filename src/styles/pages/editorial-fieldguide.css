@@ -1,0 +1,522 @@
+/* Concept E — Editorial Field Guide (Shungen × Zelda Portal × Armonia) */
+
+.concept-editorial-fieldguide {
+  --ef-parchment: #f2ede2;
+  --ef-parchment-alt: #e8e1d2;
+  --ef-surface: #faf7f0;
+  --ef-slate: #16201c;
+  --ef-slate-deep: #0f1714;
+  --ef-slate-soft: #22302a;
+  --ef-brass: #9b7f49;
+  --ef-brass-light: #d1b880;
+  --ef-ink: #1d2320;
+  --ef-ink-soft: #4a524d;
+  --ef-rule: #cfc7b5;
+  --ef-serif: "Cormorant Garamond", Georgia, serif;
+  --ef-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --ef-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  background-color: var(--ef-parchment);
+  color: var(--ef-ink);
+  font-family: var(--ef-sans);
+  font-weight: 400;
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+.concept-editorial-fieldguide figure,
+.concept-editorial-fieldguide blockquote {
+  margin: 0;
+}
+
+/* Diamond-Pip Chapter Navigation Bar */
+.ef-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 40;
+  background-color: color-mix(in srgb, var(--ef-parchment) 93%, transparent);
+  backdrop-filter: blur(8px);
+  border-block-end: 1px solid var(--ef-rule);
+}
+
+.ef-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-block: 0.9rem;
+}
+
+.ef-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--ef-ink);
+}
+
+.ef-diamond {
+  display: inline-block;
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  border: 1.5px solid var(--ef-brass);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.ef-diamond--filled {
+  background-color: var(--ef-brass);
+}
+
+.ef-brand__name {
+  font-family: var(--ef-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.ef-chapter-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1.2rem;
+}
+
+.ef-chapter-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--ef-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ef-ink-soft);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.ef-chapter-nav a:hover,
+.ef-chapter-nav a:focus-visible {
+  color: var(--ef-slate);
+}
+
+/* Layered Field-Guide Hero */
+.ef-hero {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3.5rem, 7vw, 6rem);
+  border-block-end: 1px solid var(--ef-rule);
+}
+
+.ef-hero__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-block-end: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.ef-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--ef-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ef-brass);
+}
+
+.ef-hero__title {
+  font-family: var(--ef-serif);
+  font-size: clamp(3rem, 6.5vw, 5.75rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  color: var(--ef-slate);
+  max-inline-size: 14ch;
+  margin-block-start: 0.5rem;
+}
+
+.ef-hero__title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ef-brass);
+}
+
+.ef-hero__chapter-num {
+  font-family: var(--ef-serif);
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 400;
+  line-height: 0.85;
+  color: var(--ef-rule);
+}
+
+/* Overlapping Editorial Stage (CSS Grid Overlap on Desktop, Clean Stack on Mobile) */
+.ef-hero-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.ef-hero-artwork {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--ef-rule);
+  background-color: var(--ef-slate);
+}
+
+.ef-hero-artwork img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ef-hero-card {
+  background-color: var(--ef-slate);
+  color: #f0ece2;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid rgba(209, 184, 128, 0.35);
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+  box-shadow: 0 22px 48px rgba(15, 23, 20, 0.22);
+}
+
+@media (min-width: 60rem) {
+  .ef-hero-stage {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .ef-hero-artwork {
+    grid-column: 4 / 13;
+    grid-row: 1;
+  }
+
+  .ef-hero-card {
+    grid-column: 1 / 7;
+    grid-row: 1;
+    z-index: 2;
+    margin-block-end: -1.75rem;
+  }
+}
+
+.ef-hero-card p {
+  color: #d7dfd9;
+  font-size: 1rem;
+  max-inline-size: 46ch;
+}
+
+.ef-hero-card p + p {
+  margin-block-start: 0.8rem;
+  color: #aebcb4;
+}
+
+.ef-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-block-start: 1.5rem;
+}
+
+.ef-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1.35rem;
+  font-family: var(--ef-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--ef-brass-light);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.ef-btn--brass {
+  background-color: var(--ef-brass-light);
+  color: var(--ef-slate-deep);
+  font-weight: 500;
+}
+
+.ef-btn--brass:hover,
+.ef-btn--brass:focus-visible {
+  background-color: #e4cfa0;
+}
+
+.ef-btn--outline {
+  background-color: transparent;
+  color: #f0ece2;
+  border-color: rgba(240, 236, 226, 0.45);
+}
+
+.ef-btn--outline:hover,
+.ef-btn--outline:focus-visible {
+  background-color: #f0ece2;
+  color: var(--ef-slate-deep);
+}
+
+/* Shungen-Inspired Angled Dark Ink Chapter Band (Vaelis) */
+.ef-story-dark {
+  background-color: var(--ef-slate);
+  color: #f0ece2;
+  padding-block: clamp(4rem, 7.5vw, 6.75rem);
+  border-block-end: 1px solid var(--ef-slate-soft);
+}
+
+.ef-chapter-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-block-end: 2rem;
+}
+
+.ef-chapter-rule__line {
+  flex: 1;
+  block-size: 1px;
+  background-color: rgba(209, 184, 128, 0.3);
+}
+
+.ef-story-title {
+  font-family: var(--ef-serif);
+  font-size: clamp(2.25rem, 4.2vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.04;
+  margin-block: 0.4rem 0.9rem;
+}
+
+.ef-chamfer-plate {
+  overflow: hidden;
+  border: 1px solid rgba(209, 184, 128, 0.35);
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+}
+
+.ef-chamfer-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ef-note-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.4rem 0;
+  border-block-start: 1px solid rgba(209, 184, 128, 0.25);
+}
+
+.ef-note-list li {
+  padding-block: 0.65rem;
+  border-block-end: 1px solid rgba(209, 184, 128, 0.25);
+  font-size: 0.94rem;
+  color: #d4ddd7;
+}
+
+/* Sunlit Parchment Story Band (Kangae) */
+.ef-story-light {
+  background-color: var(--ef-parchment);
+  padding-block: clamp(4rem, 7.5vw, 6.75rem);
+  border-block-end: 1px solid var(--ef-rule);
+}
+
+.ef-story-light .ef-chapter-rule__line {
+  background-color: var(--ef-rule);
+}
+
+.ef-story-light .ef-chamfer-plate {
+  border-color: var(--ef-rule);
+}
+
+.ef-modes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.85rem;
+  margin-block: 1.5rem;
+}
+
+.ef-mode-item {
+  background-color: var(--ef-surface);
+  border: 1px solid var(--ef-rule);
+  border-block-start: 2px solid var(--ef-brass);
+  padding: 1rem;
+}
+
+.ef-mode-item strong {
+  display: block;
+  font-family: var(--ef-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--ef-slate);
+  margin-block: 0.2rem 0.25rem;
+}
+
+.ef-mode-item p {
+  font-size: 0.88rem;
+  color: var(--ef-ink-soft);
+}
+
+.ef-dark-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.35rem;
+  background-color: var(--ef-slate);
+  color: var(--ef-parchment);
+  font-family: var(--ef-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  transition: background-color 160ms ease;
+}
+
+.ef-dark-btn:hover,
+.ef-dark-btn:focus-visible {
+  background-color: var(--ef-slate-soft);
+}
+
+/* Framed Career Chronicle */
+.ef-chronicle {
+  background-color: var(--ef-parchment-alt);
+  padding-block: clamp(4rem, 7vw, 6.25rem);
+  border-block-end: 1px solid var(--ef-rule);
+}
+
+.ef-chronicle-frame {
+  position: relative;
+  background-color: var(--ef-surface);
+  border: 1px solid var(--ef-rule);
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.ef-chronicle-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0.45rem;
+  border: 1px solid rgba(155, 127, 73, 0.28);
+  pointer-events: none;
+}
+
+.ef-chronicle-bullets {
+  margin: 1.15rem 0 0;
+  padding-inline-start: 1.15rem;
+  display: grid;
+  gap: 0.5rem;
+  color: var(--ef-ink-soft);
+  font-size: 0.94rem;
+}
+
+.ef-prior-strip {
+  margin-block-start: 1.5rem;
+}
+
+.ef-prior-card {
+  background-color: var(--ef-parchment);
+  border: 1px solid var(--ef-rule);
+  padding: 1.25rem;
+  --vl-subgrid-gap: 0.35rem;
+}
+
+.ef-prior-card h3 {
+  font-family: var(--ef-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ef-slate);
+}
+
+/* About & Footer */
+.ef-about {
+  background-color: var(--ef-parchment);
+  padding-block: clamp(4rem, 7vw, 6.25rem);
+  border-block-end: 1px solid var(--ef-rule);
+}
+
+.ef-about-copy p {
+  color: var(--ef-ink-soft);
+  max-inline-size: 56ch;
+}
+
+.ef-about-copy p + p {
+  margin-block-start: 1rem;
+}
+
+.ef-portrait-plate {
+  background-color: var(--ef-surface);
+  border: 1px solid var(--ef-rule);
+  padding: 1.25rem;
+}
+
+.ef-portrait-plate__inner {
+  border: 1px dashed var(--ef-brass);
+  padding: clamp(2.5rem, 6vw, 4.25rem) 1.25rem;
+  text-align: center;
+  background-color: var(--ef-parchment);
+}
+
+.ef-footer {
+  background-color: var(--ef-slate-deep);
+  color: #f0ece2;
+  padding-block: clamp(4rem, 7vw, 5.75rem) 2rem;
+}
+
+.ef-contact-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.9rem;
+  margin-block-start: 2rem;
+}
+
+.ef-contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.2rem;
+  background-color: var(--ef-slate);
+  border: 1px solid rgba(209, 184, 128, 0.25);
+  text-decoration: none;
+  color: #f0ece2;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.ef-contact-card:hover,
+.ef-contact-card:focus-visible {
+  border-color: var(--ef-brass-light);
+  transform: translateY(-2px);
+}
+
+.ef-colophon {
+  margin-block-start: 3rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--ef-slate-soft);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  font-family: var(--ef-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9aa9a1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes ef-glide {
+      from {
+        opacity: 0.01;
+        transform: translateY(1.2rem);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .ef-reveal {
+      animation: ef-glide auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 24%;
+    }
+  }
+}

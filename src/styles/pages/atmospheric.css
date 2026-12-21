@@ -1,0 +1,708 @@
+/* Concept B — The Atmospheric (Cinematic / Immersive / Grounded) */
+
+.concept-atmospheric {
+  --at-pine-deep: #0b1612;
+  --at-pine: #11211b;
+  --at-pine-surface: #162922;
+  --at-pine-border: #284237;
+  --at-gold: #d2be86;
+  --at-gold-soft: #b6a26d;
+  --at-mist: #a6b7af;
+  --at-light-ink: #f0eee7;
+
+  --at-paper: #f2efe8;
+  --at-paper-alt: #e7e2d7;
+  --at-paper-ink: #17211c;
+  --at-paper-muted: #42524a;
+  --at-paper-rule: #ccc5b6;
+
+  --at-display: "Cormorant Garamond", Georgia, serif;
+  --at-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --at-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  background-color: var(--at-pine-deep);
+  color: var(--at-light-ink);
+  font-family: var(--at-sans);
+  font-weight: 400;
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+.concept-atmospheric figure,
+.concept-atmospheric blockquote {
+  margin: 0;
+}
+
+/* Floating Atmospheric Navigation */
+.at-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 40;
+  background: linear-gradient(180deg, rgba(11, 22, 18, 0.92), rgba(11, 22, 18, 0.78));
+  backdrop-filter: blur(10px);
+  border-block-end: 1px solid rgba(210, 190, 134, 0.22);
+}
+
+.at-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-block: 0.95rem;
+}
+
+.at-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--at-light-ink);
+  text-decoration: none;
+}
+
+.at-brand__diamond {
+  inline-size: 0.65rem;
+  block-size: 0.65rem;
+  border: 1px solid var(--at-gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.at-brand__name {
+  font-family: var(--at-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.at-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.35rem;
+}
+
+.at-nav a {
+  font-family: var(--at-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--at-mist);
+  text-decoration: none;
+  padding-block: 0.2rem;
+  transition: color 180ms ease;
+}
+
+.at-nav a:hover,
+.at-nav a:focus-visible {
+  color: var(--at-gold);
+}
+
+/* Cinematic Integrated Hero */
+.at-hero {
+  position: relative;
+  min-block-size: clamp(36rem, 86svh, 58rem);
+  display: grid;
+  align-items: end;
+  background-color: var(--at-pine-deep);
+  border-block-end: 1px solid var(--at-pine-border);
+  overflow: hidden;
+}
+
+.at-hero__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.at-hero__backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  display: block;
+  filter: brightness(0.76) contrast(1.04);
+}
+
+.at-hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 75% 25%, rgba(210, 190, 134, 0.12), transparent 55%),
+    linear-gradient(
+      180deg,
+      rgba(11, 22, 18, 0.35) 0%,
+      rgba(11, 22, 18, 0.52) 45%,
+      rgba(11, 22, 18, 0.94) 100%
+    );
+}
+
+.at-hero__content {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(5rem, 10vw, 8rem) clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.at-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--at-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--at-gold);
+}
+
+.at-kicker::before,
+.at-kicker::after {
+  content: "";
+  inline-size: 1.5rem;
+  block-size: 1px;
+  background-color: var(--at-gold);
+  opacity: 0.65;
+}
+
+.at-hero__title {
+  font-family: var(--at-display);
+  font-size: clamp(3rem, 7vw, 6.25rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: #f7f5ee;
+  margin-block: 1rem 1.5rem;
+  max-inline-size: 14ch;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.45);
+}
+
+.at-hero__lower {
+  padding-block-start: 1.75rem;
+  border-block-start: 1px solid rgba(210, 190, 134, 0.28);
+  align-items: end;
+}
+
+.at-hero__copy p {
+  color: #dce5e0;
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  max-inline-size: 52ch;
+}
+
+.at-hero__copy p + p {
+  margin-block-start: 0.8rem;
+  color: var(--at-mist);
+}
+
+.at-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1rem;
+  justify-content: flex-start;
+}
+
+.at-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.5rem;
+  font-family: var(--at-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--at-gold);
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.at-btn--solid {
+  background-color: var(--at-gold);
+  color: #0b1612;
+  font-weight: 500;
+}
+
+.at-btn--solid:hover,
+.at-btn--solid:focus-visible {
+  background-color: #e6d5a3;
+  border-color: #e6d5a3;
+}
+
+.at-btn--ghost {
+  background-color: rgba(11, 22, 18, 0.55);
+  color: var(--at-light-ink);
+  border-color: rgba(240, 238, 231, 0.42);
+}
+
+.at-btn--ghost:hover,
+.at-btn--ghost:focus-visible {
+  background-color: var(--at-light-ink);
+  color: var(--at-pine-deep);
+}
+
+/* Ornamental Section Divider */
+.at-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-block-end: 1.5rem;
+}
+
+.at-divider__line {
+  flex: 1;
+  block-size: 1px;
+  background: linear-gradient(90deg, var(--at-gold-soft), transparent);
+  opacity: 0.45;
+}
+
+.at-divider__label {
+  font-family: var(--at-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--at-gold);
+}
+
+/* Dark World Band — Vaelis */
+.at-world-dark {
+  background: radial-gradient(circle at 18% 15%, #162c24, var(--at-pine-deep) 68%);
+  padding-block: clamp(4rem, 8vw, 7rem);
+  border-block-end: 1px solid var(--at-pine-border);
+}
+
+.at-world-title {
+  font-family: var(--at-display);
+  font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.06;
+  margin-block-end: 1rem;
+}
+
+.at-frame-panel {
+  position: relative;
+  background-color: rgba(22, 41, 34, 0.85);
+  border: 1px solid var(--at-pine-border);
+  padding: clamp(1.25rem, 2.5vw, 2.25rem);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.at-frame-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0.45rem;
+  border: 1px solid rgba(210, 190, 134, 0.18);
+  pointer-events: none;
+}
+
+.at-vaelis-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+  margin-block-start: 1.25rem;
+}
+
+@media (min-width: 34rem) {
+  .at-vaelis-stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.at-vaelis-node {
+  padding: 1rem;
+  background-color: rgba(11, 22, 18, 0.78);
+  border: 1px solid var(--at-pine-border);
+}
+
+.at-vaelis-node__tag {
+  display: block;
+  font-family: var(--at-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--at-gold);
+  margin-block-end: 0.35rem;
+}
+
+.at-vaelis-node h4 {
+  font-family: var(--at-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--at-light-ink);
+  margin-block-end: 0.3rem;
+}
+
+.at-vaelis-node p {
+  font-size: 0.875rem;
+  color: var(--at-mist);
+}
+
+.at-lore-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.at-lore-list li {
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--at-gold-soft);
+  color: #dce5e0;
+  font-size: 0.95rem;
+}
+
+/* Light Sanctuary Transition — Kangae */
+.at-world-light {
+  background-color: var(--at-paper);
+  color: var(--at-paper-ink);
+  padding-block: clamp(4rem, 8vw, 7rem);
+  border-block-end: 1px solid var(--at-paper-rule);
+}
+
+.at-world-light .at-divider__label {
+  color: #4b5d4e;
+}
+
+.at-world-light .at-divider__line {
+  background: linear-gradient(90deg, #4b5d4e, transparent);
+}
+
+.at-kangae-flex {
+  --vl-gutter: clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+}
+
+@media (max-width: 48rem) {
+  .at-kangae-flex > * {
+    flex: 1 1 100%;
+  }
+}
+
+.at-kangae-headline {
+  font-family: var(--at-display);
+  font-style: italic;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  color: #3e5244;
+  margin-block-end: 1rem;
+}
+
+.at-kangae-copy {
+  color: var(--at-paper-muted);
+  max-inline-size: 50ch;
+}
+
+.at-sanctuary-cards {
+  display: grid;
+  gap: 1rem;
+}
+
+.at-sanctuary-card {
+  background-color: #faf8f3;
+  border: 1px solid var(--at-paper-rule);
+  padding: 1.35rem 1.5rem;
+}
+
+.at-sanctuary-card__num {
+  font-family: var(--at-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #4b5d4e;
+}
+
+.at-sanctuary-card h4 {
+  font-family: var(--at-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--at-paper-ink);
+  margin-block: 0.25rem 0.35rem;
+}
+
+.at-sanctuary-card p {
+  font-size: 0.94rem;
+  color: var(--at-paper-muted);
+}
+
+.at-light-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-start: 1.5rem;
+  padding: 0.8rem 1.35rem;
+  background-color: var(--at-paper-ink);
+  color: var(--at-paper);
+  font-family: var(--at-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 180ms ease;
+}
+
+.at-light-link:hover,
+.at-light-link:focus-visible {
+  background-color: #2f4337;
+}
+
+/* Experience Band — Grounded Light Stone + Vaelis Sidebar Grid */
+.at-experience {
+  background-color: var(--at-paper-alt);
+  color: var(--at-paper-ink);
+  padding-block: clamp(4rem, 7vw, 6.5rem);
+  border-block-end: 1px solid var(--at-paper-rule);
+}
+
+.at-exp-sidebar {
+  --vl-sidebar-width: clamp(16rem, 26vw, 22rem);
+  --vl-gutter: clamp(1.75rem, 4vw, 4rem);
+  align-items: start;
+}
+
+@media (min-width: 56rem) {
+  .at-exp-sidebar__aside {
+    position: sticky;
+    inset-block-start: 5.5rem;
+  }
+}
+
+.at-exp-featured {
+  background-color: #faf8f3;
+  border: 1px solid var(--at-paper-rule);
+  border-inline-start: 3px solid #2b4537;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.at-exp-featured__badge {
+  display: inline-block;
+  font-family: var(--at-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #2b4537;
+  background-color: #e4eae4;
+  padding: 0.25rem 0.65rem;
+  margin-block-end: 0.85rem;
+}
+
+.at-exp-featured h3 {
+  font-family: var(--at-display);
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  font-weight: 600;
+  color: var(--at-paper-ink);
+}
+
+.at-exp-featured__role {
+  font-family: var(--at-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--at-paper-muted);
+  margin-block: 0.35rem 1.1rem;
+}
+
+.at-exp-featured ul {
+  margin: 1.25rem 0 0;
+  padding-inline-start: 1.15rem;
+  display: grid;
+  gap: 0.55rem;
+  color: var(--at-paper-muted);
+  font-size: 0.95rem;
+}
+
+.at-exp-archive {
+  margin-block-start: 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+}
+
+.at-exp-archive__item {
+  background-color: #f4f1ea;
+  border: 1px solid var(--at-paper-rule);
+  padding: 1.25rem;
+}
+
+.at-exp-archive__item h4 {
+  font-family: var(--at-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--at-paper-ink);
+}
+
+.at-exp-archive__role {
+  display: block;
+  font-family: var(--at-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #3e5244;
+  margin-block: 0.25rem 0.5rem;
+}
+
+.at-exp-archive__item p {
+  font-size: 0.9rem;
+  color: var(--at-paper-muted);
+}
+
+/* About Twilight Environmental Band */
+.at-about {
+  position: relative;
+  background-color: var(--at-pine-deep);
+  padding-block: clamp(4.5rem, 8vw, 7.5rem);
+  border-block-end: 1px solid var(--at-pine-border);
+  overflow: hidden;
+}
+
+.at-about__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.at-about__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.34;
+  display: block;
+}
+
+.at-about__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(11, 22, 18, 0.94) 0%,
+    rgba(11, 22, 18, 0.84) 55%,
+    rgba(11, 22, 18, 0.78) 100%
+  );
+}
+
+.at-about__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.at-about-copy p {
+  color: #dce5e0;
+  max-inline-size: 56ch;
+}
+
+.at-about-copy p + p {
+  margin-block-start: 1rem;
+}
+
+.at-portrait-plate {
+  background-color: rgba(17, 33, 27, 0.88);
+  border: 1px solid rgba(210, 190, 134, 0.32);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.at-portrait-plate__inner {
+  border: 1px dashed rgba(210, 190, 134, 0.45);
+  padding: clamp(2.5rem, 6vw, 4.25rem) 1.25rem;
+  text-align: center;
+  background-color: rgba(11, 22, 18, 0.65);
+}
+
+.at-portrait-plate__inner span {
+  display: block;
+  font-family: var(--at-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--at-gold);
+  margin-block-end: 0.5rem;
+}
+
+.at-portrait-plate__inner p {
+  font-size: 0.88rem;
+  color: var(--at-mist);
+  max-inline-size: 30ch;
+  margin-inline: auto;
+}
+
+/* Contact Portal Footer */
+.at-footer {
+  background-color: #08100d;
+  padding-block: clamp(4rem, 7vw, 6rem) 2.25rem;
+}
+
+.at-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.9rem;
+  margin-block-start: 2rem;
+}
+
+.at-contact-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.25rem;
+  background-color: var(--at-pine);
+  border: 1px solid var(--at-pine-border);
+  text-decoration: none;
+  color: var(--at-light-ink);
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.at-contact-tile:hover,
+.at-contact-tile:focus-visible {
+  border-color: var(--at-gold);
+  background-color: var(--at-pine-surface);
+  transform: translateY(-2px);
+}
+
+.at-contact-tile__label {
+  font-family: var(--at-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--at-gold);
+}
+
+.at-contact-tile__value {
+  font-size: 0.95rem;
+  color: var(--at-light-ink);
+  overflow-wrap: anywhere;
+}
+
+.at-colophon {
+  margin-block-start: 3rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--at-pine-border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  font-family: var(--at-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--at-mist);
+}
+
+/* Purposeful Environmental Motion */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes at-rise {
+      from {
+        opacity: 0.01;
+        transform: translateY(1.5rem) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .at-reveal {
+      animation: at-rise auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 26%;
+    }
+  }
+}

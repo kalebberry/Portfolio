@@ -1,0 +1,310 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  identity,
+  selectedProjects,
+  experience,
+  about,
+  contact,
+} from "../../data/portfolio";
+
+const vaelis = selectedProjects.find((p) => p.id === "vaelis")!;
+const kangae = selectedProjects.find((p) => p.id === "kangae")!;
+---
+
+<BaseLayout
+  title="Kaleb Berry — Frontend Engineer (Concept B · The Atmospheric)"
+  description="Concept B: Cinematic atmospheric editorial portfolio prototype for Kaleb Berry, Frontend Engineer."
+  theme="dark"
+  concept="atmospheric"
+>
+  <header class="at-header">
+    <div class="vl-container" container-type="wide">
+      <div class="at-header__inner">
+        <a class="at-brand" href="#top">
+          <span class="at-brand__diamond" aria-hidden="true"></span>
+          <span class="at-brand__name">{identity.name}</span>
+        </a>
+        <nav class="at-nav" aria-label="Primary">
+          <a href="#work">Worlds / Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#about">About</a>
+          <a href="#contact">Connect</a>
+          <a href={identity.primaryActions.resume.href} target="_blank" rel="noopener noreferrer">
+            Résumé ↗
+          </a>
+          <a href="/">All Concepts</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="at-hero" id="top" aria-labelledby="at-hero-heading">
+      <div class="at-hero__backdrop" aria-hidden="true">
+        <img
+          src="/images/atmospheric-hero.jpg"
+          alt=""
+          width="1408"
+          height="768"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+      <div class="at-hero__scrim" aria-hidden="true"></div>
+
+      <div class="vl-container at-hero__content" container-type="wide">
+        <span class="at-kicker">{identity.role} · Kansas City</span>
+        <h1 class="at-hero__title" id="at-hero-heading">{identity.headline}</h1>
+
+        <div class="vl-composition" vl-collapse="md">
+          <div class="vl-grid at-hero__lower" vl-cols="12">
+            <div class="at-hero__copy" vl-col-span="7">
+              {identity.introParagraphs.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+            </div>
+            <div class="at-actions" vl-col-span="5">
+              <a class="at-btn at-btn--solid" href={identity.primaryActions.work.href}>
+                {identity.primaryActions.work.label} <span aria-hidden="true">↓</span>
+              </a>
+              <a
+                class="at-btn at-btn--ghost"
+                href={identity.primaryActions.resume.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {identity.primaryActions.resume.label} <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="at-world-dark" id="work" aria-labelledby="at-vaelis-heading">
+      <div class="vl-container" container-type="wide">
+        <div class="at-divider">
+          <span class="at-divider__label">Selected Work · World 01</span>
+          <span class="at-divider__line" aria-hidden="true"></span>
+        </div>
+
+        <article class="vl-composition at-reveal" vl-collapse="lg">
+          <div class="vl-grid" vl-cols="16">
+            <div class="at-frame-panel" vl-col-span="9">
+              <span class="at-kicker" style="font-size: 0.68rem;">Spatial Architecture Blueprint</span>
+              <div class="at-vaelis-stage">
+                <div class="at-vaelis-node">
+                  <span class="at-vaelis-node__tag">Pillar I</span>
+                  <h4>CSS Grid</h4>
+                  <p>1–16 track architecture, custom spans, and absolute column offsets.</p>
+                </div>
+                <div class="at-vaelis-node">
+                  <span class="at-vaelis-node__tag">Pillar II</span>
+                  <h4>Flexbox Flow</h4>
+                  <p>Proportional wrapping flow with intentional Yohaku negative space.</p>
+                </div>
+                <div class="at-vaelis-node">
+                  <span class="at-vaelis-node__tag">Pillar III</span>
+                  <h4>Subgrid</h4>
+                  <p>Track-level alignment across nested semantic component trees.</p>
+                </div>
+                <div class="at-vaelis-node">
+                  <span class="at-vaelis-node__tag">Pillar IV</span>
+                  <h4>Container Queries</h4>
+                  <p>Self-contained responsive collapse keyed to container inline-size.</p>
+                </div>
+              </div>
+            </div>
+
+            <div vl-col-span="6" vl-offset="custom" style="--vl-offset: 10;">
+              <p class="at-divider__label" style="margin-block-end: 0.6rem;">{vaelis.category}</p>
+              <h2 class="at-world-title" id="at-vaelis-heading">{vaelis.name}</h2>
+              <p style="color: var(--at-mist);">{vaelis.description}</p>
+              <ul class="at-lore-list">
+                {vaelis.highlights.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <div class="at-actions">
+                {vaelis.websiteUrl && (
+                  <a
+                    class="at-btn at-btn--solid"
+                    href={vaelis.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Visit Vaelis ↗
+                  </a>
+                )}
+                <a
+                  class="at-btn at-btn--ghost"
+                  href={vaelis.repositoryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="at-world-light" aria-labelledby="at-kangae-heading">
+      <div class="vl-container" container-type="wide">
+        <div class="at-divider">
+          <span class="at-divider__label">Selected Work · World 02</span>
+          <span class="at-divider__line" aria-hidden="true"></span>
+        </div>
+
+        <article class="vl-flex-grid at-kangae-flex at-reveal">
+          <div vl-col-span="5">
+            <p class="at-divider__label" style="margin-block-end: 0.5rem;">{kangae.category}</p>
+            <h2 class="at-world-title" id="at-kangae-heading">
+              {kangae.name} <span lang="ja" style="font-weight: 400; color: #4b5d4e;">({kangae.japaneseLabel})</span>
+            </h2>
+            {kangae.headline && <p class="at-kangae-headline">{kangae.headline}</p>}
+            <p class="at-kangae-copy">{kangae.description}</p>
+            <a
+              class="at-light-link"
+              href={kangae.repositoryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Inspect Kangae Repository <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="at-sanctuary-cards" vl-col-span="6" vl-grow="1">
+            <div class="at-sanctuary-card">
+              <span class="at-sanctuary-card__num">01 · Context</span>
+              <h4>Build</h4>
+              <p>Preserve engineering ownership while creating, debugging, and testing hypotheses.</p>
+            </div>
+            <div class="at-sanctuary-card">
+              <span class="at-sanctuary-card__num">02 · Context</span>
+              <h4>Study</h4>
+              <p>Support active recall, prediction, and productive struggle before revealing answers.</p>
+            </div>
+            <div class="at-sanctuary-card">
+              <span class="at-sanctuary-card__num">03 · Context</span>
+              <h4>Review</h4>
+              <p>Use AI feedback as an evidence-backed second opinion rather than unquestioned authority.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="at-experience" id="experience" aria-labelledby="at-exp-heading">
+      <div class="vl-container" container-type="wide">
+        <div class="vl-sidebar-grid at-exp-sidebar">
+          <div class="at-exp-sidebar__aside">
+            <span class="at-divider__label" style="color: #3e5244;">Professional Experience</span>
+            <h2 class="at-world-title" id="at-exp-heading" style="margin-block: 0.6rem 1rem;">
+              {experience.heading}
+            </h2>
+            <p class="at-kangae-copy">{experience.intro}</p>
+          </div>
+
+          <div class="at-reveal">
+            <article class="at-exp-featured">
+              <span class="at-exp-featured__badge">{experience.featured.status}</span>
+              <h3>{experience.featured.company}</h3>
+              <p class="at-exp-featured__role">{experience.featured.role}</p>
+              <p>{experience.featured.summary}</p>
+              <ul>
+                {experience.featured.highlights?.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </article>
+
+            <div class="at-exp-archive" aria-label="Previous experience">
+              {experience.previous.map((item) => (
+                <article class="at-exp-archive__item">
+                  <h4>{item.company}</h4>
+                  <span class="at-exp-archive__role">{item.role ?? "Previous Experience"}</span>
+                  <p>{item.summary}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="at-about" id="about" aria-labelledby="at-about-heading">
+      <div class="at-about__bg" aria-hidden="true">
+        <img
+          src="/images/atmospheric-veranda.jpg"
+          alt=""
+          width="1408"
+          height="768"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="at-about__scrim" aria-hidden="true"></div>
+
+      <div class="vl-container at-about__inner" container-type="wide">
+        <div class="vl-composition at-reveal" vl-collapse="md">
+          <div class="vl-grid" vl-cols="12">
+            <div class="at-about-copy" vl-col-span="7">
+              <span class="at-kicker">About</span>
+              <h2 class="at-world-title" id="at-about-heading" style="margin-block: 0.75rem 1.5rem;">
+                {about.heading}
+              </h2>
+              {about.paragraphs.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+            </div>
+
+            <div vl-col-span="4" vl-offset="custom" style="--vl-offset: 8;">
+              <figure class="at-portrait-plate">
+                <div class="at-portrait-plate__inner">
+                  <span>Portrait Plate · Reserved</span>
+                  <p>{about.portraitPlaceholder.note}</p>
+                </div>
+                <figcaption style="font-family: var(--at-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--at-mist);">
+                  {about.portraitPlaceholder.label}
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="at-footer" id="contact" aria-labelledby="at-contact-heading">
+    <div class="vl-container" container-type="wide">
+      <span class="at-kicker">Contact</span>
+      <h2 class="at-world-title" id="at-contact-heading" style="margin-block: 0.75rem 0.85rem;">
+        {contact.heading}
+      </h2>
+      <p style="color: var(--at-mist); max-inline-size: 54ch;">{contact.copy}</p>
+
+      <div class="at-contact-grid">
+        {contact.links.map((link) => (
+          <a
+            class="at-contact-tile"
+            href={link.href}
+            target={link.external ? "_blank" : undefined}
+            rel={link.external ? "noopener noreferrer" : undefined}
+          >
+            <span class="at-contact-tile__label">{link.label}</span>
+            <span class="at-contact-tile__value">{link.displayValue} ↗</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="at-colophon">
+        <span>Kaleb Berry · Frontend Engineer</span>
+        <span>Concept B — The Atmospheric · KalebBerry.com 2027 Exploration</span>
+      </div>
+    </div>
+  </footer>
+</BaseLayout>

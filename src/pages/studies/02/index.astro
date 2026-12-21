@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { identity } from "../../../data/portfolio";
+---
+
+<BaseLayout
+  title="Study 02 — The Fragmented Poster · Kaleb Berry"
+  description="Hero Composition Study 02: Hagiwara-inspired staggered vertical slats overlapped by monolithic display type."
+  theme="dark"
+  concept="study-02"
+>
+  <main id="main-content" class="s2-stage">
+    <header class="s2-header">
+      <span>NO.02 // FRAGMENTED POSTER</span>
+      <span>KANSAS CITY · US</span>
+    </header>
+
+    <div class="s2-slats" role="img" aria-label="Three staggered vertical photographic slats of dark roof tiles and pine foliage">
+      <div class="s2-slat s2-slat--1">
+        <img src="/images/artbook-study.jpg" alt="" width="1280" height="960" fetchpriority="high" decoding="async" />
+      </div>
+      <div class="s2-slat s2-slat--2">
+        <img src="/images/artbook-study.jpg" alt="" width="1280" height="960" decoding="async" />
+      </div>
+      <div class="s2-slat s2-slat--3">
+        <img src="/images/artbook-study.jpg" alt="" width="1280" height="960" decoding="async" />
+      </div>
+    </div>
+
+    <div class="s2-monolith">
+      <h1>{identity.name}</h1>
+    </div>
+
+    <footer class="s2-footer">
+      <div>
+        <p class="s2-role">{identity.role}</p>
+        <p style="font-size: 0.88rem; color: #a6a39a; max-inline-size: 38ch; margin-block-start: 0.3rem;">
+          Design systems, accessible interfaces, and expressive visual composition.
+        </p>
+      </div>
+      <p class="s2-statement">{identity.headline}</p>
+      <div class="s2-links">
+        <a href={identity.primaryActions.resume.href} target="_blank" rel="noopener noreferrer">Résumé ↗</a>
+        <a href="/">All Studies</a>
+      </div>
+    </footer>
+  </main>
+
+  <nav class="study-nav" aria-label="Hero composition studies">
+    <a href="/">Index</a>
+    <a href="/studies/01/">01</a>
+    <a href="/studies/02/" aria-current="page">02</a>
+    <a href="/studies/03/">03</a>
+    <a href="/studies/04/">04</a>
+    <a href="/studies/05/">05</a>
+    <a href="/studies/06/">06</a>
+  </nav>
+</BaseLayout>

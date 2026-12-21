@@ -1,0 +1,73 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { identity } from "../../../data/portfolio";
+---
+
+<BaseLayout
+  title="Study 04 — The Layered Stage · Kaleb Berry"
+  description="Hero Composition Study 04: Wuthering Waves-inspired three-depth-plane overlap with background type, angled visual slice, and foreground cobalt bar."
+  theme="dark"
+  concept="study-04"
+>
+  <main id="main-content" class="s4-stage">
+    <span class="s4-bg-type" aria-hidden="true">KALEB BERRY</span>
+
+    <div class="s4-mid-slice" aria-hidden="true">
+      <img
+        src="/images/atmospheric-veranda.jpg"
+        alt=""
+        width="1408"
+        height="768"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+
+    <header class="s4-topbar">
+      <div class="s4-brand">
+        <span class="s4-brand__bar" aria-hidden="true"></span>
+        <div>
+          <span class="s4-brand__name">{identity.name}</span>
+          <span class="s4-brand__role">{identity.role}</span>
+        </div>
+      </div>
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:0.7rem; letter-spacing:0.14em; color:#94a3b8; text-transform:uppercase;">
+        KC.US // STUDY 04
+      </span>
+    </header>
+
+    <div class="s4-foreground">
+      <div class="s4-cobalt-rule">
+        <span class="s4-cobalt-rule__line" aria-hidden="true"></span>
+        <span class="s4-cobalt-rule__tag">04 // LAYERED STAGE</span>
+      </div>
+      <h1 class="s4-headline">
+        Where structure meets <em>expression.</em>
+      </h1>
+    </div>
+
+    <aside class="s4-rail" aria-hidden="true">
+      <span class="is-on">01</span>
+      <span>02</span>
+      <span>03</span>
+      <span>04</span>
+    </aside>
+
+    <div class="s4-bottom">
+      <p>{identity.introParagraphs[0]}</p>
+      <a class="s4-btn" href={identity.primaryActions.resume.href} target="_blank" rel="noopener noreferrer">
+        View Résumé ↗
+      </a>
+    </div>
+  </main>
+
+  <nav class="study-nav" aria-label="Hero composition studies">
+    <a href="/">Index</a>
+    <a href="/studies/01/">01</a>
+    <a href="/studies/02/">02</a>
+    <a href="/studies/03/">03</a>
+    <a href="/studies/04/" aria-current="page">04</a>
+    <a href="/studies/05/">05</a>
+    <a href="/studies/06/">06</a>
+  </nav>
+</BaseLayout>
