@@ -28,5 +28,4 @@ body {
 p,
 li {
   overflow-wrap: break-word;
-  hyphens: auto;
 }

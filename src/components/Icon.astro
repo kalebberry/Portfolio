@@ -1,0 +1,23 @@
+---
+interface Props {
+	name: string;
+	size?: number | string;
+	weight?: 'regular' | 'bold';
+	class?: string;
+}
+
+const {
+	name,
+	size = '1em',
+	weight = 'bold',
+	class: className,
+} = Astro.props;
+
+const weightClass = weight === 'bold' ? 'ph-bold' : 'ph';
+const fontSize = typeof size === 'number' ? `${size}px` : size;
+---
+
+<i
+	class:list={[weightClass, `ph-${name}`, className]}
+	style={{ fontSize }}
+	aria-hidden='true'></i>

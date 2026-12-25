@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navigation from '../components/Navigation.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout
+	title='404 — Page Not Found | Kaleb Berry'
+	description='The page you requested could not be found.'>
+	<div class='ed-page'>
+		<Navigation />
+
+		<main id='main-content'>
+			<section class='ed-404' aria-labelledby='not-found-heading'>
+				<div class='vl-container' container-type='wide'>
+					<div class='vl-composition' vl-collapse='md'>
+						<div class='vl-grid' vl-cols='12'>
+							<div vl-col-span='8' vl-offset='2' class='vl-flow'>
+								<span class='ed-mono'>Error · Not Found</span>
+								<p class='ed-404__code' aria-hidden='true'>404</p>
+								<span class='ed-refraction-rule' aria-hidden='true'></span>
+								<h1 class='ed-heading' id='not-found-heading'>
+									Page Not Found
+								</h1>
+								<p class='ed-lead'>
+									The page you're looking for may have moved or doesn't exist. Head back to the
+									homepage or explore selected work and studies.
+								</p>
+								<div class='ed-404__actions'>
+									<a class='ed-btn ed-btn--dark' href='/'>
+										<span>Back Home</span>
+										<Icon name='arrow-up-right' size='1em' />
+									</a>
+									<a class='ed-inline-link' href='/#work'>
+										<span>Selected Work</span>
+										<Icon name='arrow-up-right' size='1em' weight='regular' />
+									</a>
+									<a class='ed-inline-link' href='/studies'>
+										<span>Studies</span>
+										<Icon name='arrow-up-right' size='1em' weight='regular' />
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+	</div>
+</BaseLayout>

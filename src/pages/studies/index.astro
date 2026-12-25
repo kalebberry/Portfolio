@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navigation from '../../components/Navigation.astro';
+import Icon from '../../components/Icon.astro';
+import { studyCategories, studies } from '../../data/studies';
+---
+
+<BaseLayout
+	title='Studies — Kaleb Berry'
+	description='Explorations in design and composition, motion and interaction, creative coding, and frontend engineering.'>
+	<div class='ed-page'>
+		<Navigation />
+
+		<main id='main-content'>
+			<!-- 1. Introduction -->
+			<section class='ed-subhero' aria-labelledby='studies-heading'>
+				<div class='vl-container' container-type='wide'>
+					<nav class='ed-breadcrumb' aria-label='Breadcrumb'>
+						<a class='ed-mono' href='/'>Home</a>
+						<span class='ed-mono' aria-hidden='true'>/</span>
+						<span class='ed-mono'>Studies</span>
+					</nav>
+
+					<div class='vl-composition' vl-collapse='md'>
+						<div class='vl-grid' vl-cols='12'>
+							<div vl-col-span='8'>
+								<span class='ed-mono'>Archive · 0{studies.length} Studies</span>
+								<h1 class='ed-subhero__title' id='studies-heading'>
+									Studies
+								</h1>
+								<p class='ed-lead'>
+									Focused explorations across visual composition, subtle interaction, creative
+									coding, and maintainable frontend engineering.
+								</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- 2. Category Filters + 3. Editorial Study Collection -->
+			<section class='ed-band' aria-labelledby='collection-heading'>
+				<div class='vl-container' container-type='wide'>
+					<div class='ed-filter-bar' data-study-filters>
+						<h2 class='ed-mono' id='collection-heading'>Filter by Category</h2>
+						<div class='ed-filter-list' role='group' aria-label='Study categories'>
+							<button
+								type='button'
+								class='ed-filter-btn'
+								data-filter='all'
+								aria-pressed='true'>
+								All
+							</button>
+							{studyCategories.map((category) => (
+								<button
+									type='button'
+									class='ed-filter-btn'
+									data-filter={category.id}
+									aria-pressed='false'>
+									{category.title}
+								</button>
+							))}
+						</div>
+						<p class='ed-mono ed-filter-count' aria-live='polite' data-filter-count>
+							Showing {studies.length} of {studies.length}
+						</p>
+					</div>
+
+					<div class='vl-composition' vl-collapse='md'>
+						<div class='vl-grid ed-study-collection' vl-cols='2' data-study-grid>
+							{studies.map((study) => (
+								<article
+									class='ed-study-card'
+									data-study-item
+									data-category={study.category}>
+									<a href={`/studies/${study.slug}`} aria-label={study.title}>
+										<div
+											class={`ed-media ed-media--${study.variant}`}
+											vl-ratio='4/3'
+											role='img'
+											aria-label={`${study.title} placeholder plate with 4:3 aspect ratio`}>
+											<span class='ed-media__tag'>{study.categoryLabel}</span>
+											<span class='ed-media__tag'>4:3</span>
+										</div>
+									</a>
+									<span class='ed-mono'>{study.year} · {study.focus}</span>
+									<h3>
+										<a href={`/studies/${study.slug}`}>{study.title}</a>
+									</h3>
+									<p>{study.summary}</p>
+								</article>
+							))}
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class='ed-footer'>
+			<div class='vl-container' container-type='wide'>
+				<div class='ed-next-bar'>
+					<div>
+						<span class='ed-mono'>Back to Portfolio</span>
+						<h2 class='ed-heading ed-heading--tight'>Selected Work</h2>
+					</div>
+					<a class='ed-inline-link' href='/#work'>
+						<span>View Projects</span>
+						<Icon name='arrow-up-right' size='1em' weight='regular' />
+					</a>
+				</div>
+				<div class='ed-footer__inner'>
+					<span class='ed-mono'>© 2027 Kaleb Berry · Kansas City, USA</span>
+					<span class='ed-mono'>Built with Astro &amp; Vaelis</span>
+				</div>
+			</div>
+		</footer>
+	</div>
+</BaseLayout>
+
+<script>
+	const initStudyFilters = () => {
+		const bar = document.querySelector<HTMLElement>('[data-study-filters]');
+		const grid = document.querySelector<HTMLElement>('[data-study-grid]');
+		if (!bar || !grid || bar.dataset.initialized === 'true') return;
+		bar.dataset.initialized = 'true';
+
+		const buttons = bar.querySelectorAll<HTMLButtonElement>('[data-filter]');
+		const items = grid.querySelectorAll<HTMLElement>('[data-study-item]');
+		const count = bar.querySelector<HTMLElement>('[data-filter-count]');
+		const total = items.length;
+
+		buttons.forEach((button) => {
+			button.addEventListener('click', () => {
+				const selected = button.dataset.filter ?? 'all';
+				let visible = 0;
+
+				buttons.forEach((btn) => {
+					btn.setAttribute('aria-pressed', String(btn === button));
+				});
+
+				items.forEach((item) => {
+					const matches = selected === 'all' || item.dataset.category === selected;
+					item.hidden = !matches;
+					if (matches) visible += 1;
+				});
+
+				if (count) {
+					count.textContent = `Showing ${visible} of ${total}`;
+				}
+			});
+		});
+	};
+
+	initStudyFilters();
+	document.addEventListener('astro:page-load', initStudyFilters);
+</script>

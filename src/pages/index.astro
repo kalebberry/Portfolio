@@ -1,16 +1,497 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navigation from '../components/Navigation.astro';
+import Icon from '../components/Icon.astro';
+import {
+	identity,
+	publishedProjects,
+	about,
+	experience,
+	contact,
+} from '../data/portfolio';
+import { featuredStudies } from '../data/studies';
+
+const [vaelis, kangae] = publishedProjects;
+const visibleContactLinks = contact.links.filter((link) => !link.optional);
+
+const contactIcons: Record<string, string> = {
+	Email: 'envelope-simple',
+	GitHub: 'github-logo',
+	LinkedIn: 'linkedin-logo',
+	Résumé: 'file-pdf',
+};
 ---
 
 <BaseLayout
-  title="Kaleb Berry — Frontend Engineer"
-  description="Kaleb Berry, Frontend Engineer. Portfolio 2027 — Design in Progress."
->
-  <main class="vl-container" style="padding-block: var(--space-48);">
-    <div class="vl-flow">
-      <h1>Kaleb Berry</h1>
-      <p>Frontend Engineer</p>
-      <p>Portfolio 2027 — Design in Progress</p>
-    </div>
-  </main>
+	title='Kaleb Berry — Frontend Engineer'
+	description='Portfolio of Kaleb Berry, a frontend engineer based in Kansas City building accessible interfaces, design systems, and thoughtful digital experiences.'>
+	<div class='ed-page'>
+		<Navigation brandHref='#title-1' />
+
+		<main id='main-content'>
+			<!-- 1. Hero / Professional Introduction (Four-Corner Full-Bleed) -->
+			<section class='ed-hero' id='title-1' aria-labelledby='heading-1'>
+				<div class='ed-hero__media' aria-hidden='true'>
+					<img
+						src='/images/hero-desk-night-painterly.jpg'
+						alt=''
+						width='1600'
+						height='900'
+						fetchpriority='high'
+						decoding='async'
+					/>
+					<div class='ed-hero__scrim'></div>
+				</div>
+
+				<!-- Headline block comes first in source order; CSS places it in the bottom row. -->
+				<div class='vl-container ed-hero__layer ed-hero__layer--bottom' container-type='wide'>
+					<div class='vl-composition' vl-collapse='md'>
+						<div class='vl-grid ed-hero__bottom' vl-cols='12'>
+							<div vl-col-span='8'>
+								<h1 class='ed-hero__title' id='heading-1'>
+									<span class='ed-hero__title-line'>Think in systems.</span>
+									<span class='ed-hero__title-line'>Create with intent.</span>
+								</h1>
+								<div class='ed-hero__actions'>
+									<a class='ed-btn ed-btn--gradient' href='#work'>
+										<span>Selected Work</span>
+										<Icon name='arrow-down' size='1em' />
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class='vl-container ed-hero__layer ed-hero__layer--top' container-type='wide'>
+					<div class='ed-hero__top'>
+						<div class='ed-hero__intro'>
+							<p class='ed-mono ed-hero__label'>Portfolio · 2027</p>
+							<p class='ed-hero__statement'>
+								I'm Kaleb Berry, a frontend engineer in Kansas City building accessible interfaces
+								and scalable design systems.
+							</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- 2. Practice & Engineering Approach (Staggered 4-Track Diagonal Matrix) -->
+			<section class='ed-band' id='title-2' aria-labelledby='heading-2'>
+				<div class='vl-container' container-type='wide'>
+					<div class='vl-composition' vl-collapse='md'>
+						<div class='vl-grid ed-matrix' vl-cols='4'>
+							<header class='vl-flow' vl-col-span='1'>
+								<span class='ed-mono'>01 / Practice</span>
+								<h2 class='ed-heading' id='heading-2'>
+									Structure &amp; Craft
+								</h2>
+								<p class='ed-matrix__intro'>
+									I focus on the space between design and engineering — clear structure,
+									maintainable code, and usable interfaces.
+								</p>
+							</header>
+
+							<figure vl-col-span='1' vl-row-span='2' vl-offset='2'>
+								<div class='ed-media ed-media--photo' vl-ratio='3/4'>
+									<img
+										src='/images/practice-structure-craft.jpg'
+										alt='Painterly illustration of a sunlit wooden drafting desk with architectural plans, a golden ratio sketch, kumiko latticework, and hand tools'
+										width='1086'
+										height='1448'
+										loading='lazy'
+										decoding='async'
+									/>
+								</div>
+							</figure>
+
+							<article
+								class='ed-matrix__passage ed-matrix__passage--a'
+								vl-col-span='1'
+								vl-offset='1'>
+								<span class='ed-mono ed-icon-label'>
+									<Icon name='grid-four' size='1.1em' weight='regular' />
+									<span>01.A · Architecture</span>
+								</span>
+								<h3>Systems &amp; Clarity</h3>
+								<p>
+									Reusable components, semantic HTML, and native CSS that scale across teams
+									without unnecessary bloat.
+								</p>
+							</article>
+
+							<article
+								class='ed-matrix__passage ed-matrix__passage--b'
+								vl-col-span='1'
+								vl-offset='3'>
+								<span class='ed-mono ed-icon-label'>
+									<Icon name='cursor-click' size='1.1em' weight='regular' />
+									<span>01.B · Interaction</span>
+								</span>
+								<h3>Interfaces &amp; Accessibility</h3>
+								<p>
+									Responsive layouts, predictable keyboard navigation, and visual details built for
+									the people using the page.
+								</p>
+							</article>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- 3. Editorial Philosophy Interlude (Offset Pull-Statement with Vertical Refracted Rule) -->
+			<section class='ed-pause ed-band--alt' id='title-3' aria-labelledby='heading-3'>
+				<div class='vl-container' container-type='wide'>
+					<div class='vl-composition' vl-collapse='md'>
+						<div class='vl-grid' vl-cols='12'>
+							<div class='ed-pause__inner' vl-col-span='8' vl-offset='2'>
+								<span class='ed-mono'>02 / Philosophy</span>
+
+								<h2 class='ed-pause__statement' id='heading-3'>
+									From Thought to Form.
+								</h2>
+
+								<p class='ed-pause__support'>
+									I explore how ideas become systems, how systems become interfaces, and how those
+									interfaces become experiences worth using.
+								</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- 4. Selected Projects (Alternating Mixed-Ratio Rows) -->
+			<section class='ed-band' id='work' aria-labelledby='heading-4'>
+				<div class='vl-container' container-type='wide'>
+					<header class='ed-section-header'>
+						<div>
+							<span class='ed-mono'>03 / Selected Work</span>
+							<h2 class='ed-heading ed-heading--tight' id='heading-4'>
+								Selected Work
+							</h2>
+						</div>
+						<span class='ed-mono'>0{publishedProjects.length} Featured Projects</span>
+					</header>
+
+					<!-- Project 01: Vaelis — Copy left, 3/4 center, 4/3 right -->
+					<div class='vl-composition' vl-collapse='md'>
+						<div class='vl-grid ed-mixed-row' vl-cols='3'>
+							<article class='ed-mixed-copy'>
+								<div>
+									<span class='ed-mono'>Project 01 · {vaelis.category}</span>
+									<h3>{vaelis.name}</h3>
+									<p>{vaelis.description}</p>
+									<div class='ed-tag-list' aria-label='Highlights'>
+										<span class='ed-tag'>Native CSS</span>
+										<span class='ed-tag'>Zero Runtime JS</span>
+										<span class='ed-tag'>Spatial Grid</span>
+									</div>
+								</div>
+								<div class='ed-mixed-meta'>
+									<div class='ed-link-row'>
+										<a class='ed-inline-link' href='/work/vaelis'>
+											<span>Case Study</span>
+											<Icon name='arrow-up-right' size='1em' weight='regular' />
+										</a>
+										{vaelis.websiteUrl && (
+											<a
+												class='ed-inline-link'
+												href={vaelis.websiteUrl}
+												target='_blank'
+												rel='noopener noreferrer'>
+												<span>Live Site</span>
+												<Icon name='arrow-up-right' size='1em' weight='regular' />
+											</a>
+										)}
+										<a
+											class='ed-inline-link'
+											href={vaelis.repositoryUrl}
+											target='_blank'
+											rel='noopener noreferrer'>
+											<span>Source</span>
+											<Icon name='arrow-up-right' size='1em' weight='regular' />
+										</a>
+									</div>
+									<span class='ed-mono'>v0.3.0</span>
+								</div>
+							</article>
+
+							<figure>
+								<div class='ed-media ed-media--photo' vl-ratio='3/4'>
+									<img
+										src='/images/vaelis-detail.jpg'
+										alt='Painterly illustration of sunlit limestone arches, a reflecting pool, white flowers, and a blue banner with a sunburst emblem overlooking distant mountains'
+										width='1086'
+										height='1448'
+										loading='lazy'
+										decoding='async'
+									/>
+								</div>
+							</figure>
+
+							<figure class='ed-align-end'>
+								<div class='ed-media ed-media--photo' vl-ratio='4/3'>
+									<img
+										src='/images/vaelis-overview.jpg'
+										alt='Painterly illustration of a browser window displaying the Vaelis website reading Structure, drawn in starlight, resting on a sunlit desk beside scrolls, blueprints, and a kumiko lattice frame'
+										width='1448'
+										height='1086'
+										loading='lazy'
+										decoding='async'
+									/>
+								</div>
+							</figure>
+						</div>
+					</div>
+
+					<!-- Project 02: Kangae — 4/3 left, Copy center, 3/4 right -->
+					<div class='vl-composition ed-mixed-divider' vl-collapse='md'>
+						<div class='vl-grid ed-mixed-row' vl-cols='3'>
+							<figure class='ed-align-start'>
+								<div
+									class='ed-media ed-media--dark'
+									vl-ratio='4/3'
+									role='img'
+									aria-label='Kangae landscape visual placeholder with 4:3 aspect ratio'>
+									<span class='ed-media__tag'>Kangae · Overview</span>
+									<span class='ed-media__tag'>4:3</span>
+								</div>
+							</figure>
+
+							<article class='ed-mixed-copy'>
+								<div>
+									<span class='ed-mono'>Project 02 · {kangae.category}</span>
+									<h3>{kangae.name}</h3>
+									<p>{kangae.description}</p>
+									<div class='ed-tag-list' aria-label='Highlights'>
+										<span class='ed-tag'>Workflow</span>
+										<span class='ed-tag'>Human-Centered AI</span>
+										<span class='ed-tag'>Tooling</span>
+									</div>
+								</div>
+								<div class='ed-mixed-meta'>
+									<div class='ed-link-row'>
+										<a class='ed-inline-link' href='/work/kangae'>
+											<span>Case Study</span>
+											<Icon name='arrow-up-right' size='1em' weight='regular' />
+										</a>
+										<a
+											class='ed-inline-link'
+											href={kangae.repositoryUrl}
+											target='_blank'
+											rel='noopener noreferrer'>
+											<span>Repository</span>
+											<Icon name='arrow-up-right' size='1em' weight='regular' />
+										</a>
+									</div>
+									<span class='ed-mono'>Open Source</span>
+								</div>
+							</article>
+
+							<figure>
+								<div
+									class='ed-media ed-media--silver'
+									vl-ratio='3/4'
+									role='img'
+									aria-label='Kangae portrait visual placeholder with 3:4 aspect ratio'>
+									<span class='ed-media__tag'>Kangae · Detail</span>
+									<span class='ed-media__tag'>3:4</span>
+								</div>
+							</figure>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- 5. About / Background (Edge-Straddling Overlap Band) -->
+			<section class='ed-band ed-band--alt' id='title-5' aria-labelledby='heading-5'>
+				<div class='vl-container' container-type='wide'>
+					<div class='ed-overlap-wrap'>
+						<figure class='ed-overlap-media'>
+							<div
+								class='ed-media ed-media--dark'
+								vl-ratio='golden'
+								role='img'
+								aria-label='Portrait or studio environment gradient placeholder with golden 1.618:1 aspect ratio'>
+								<span class='ed-media__tag'>Portrait / Studio Plate</span>
+								<span class='ed-media__tag'>1.618:1 Golden</span>
+							</div>
+						</figure>
+
+						<article class='ed-overlap-inset vl-flow'>
+							<span class='ed-mono'>04 / About</span>
+							<h2 class='ed-heading' id='heading-5'>
+								Always a Student
+							</h2>
+							<p class='ed-text-muted'>
+								I'm a frontend engineer in Kansas City focused on visual composition, usable
+								interfaces, and systems that help teams build well.
+							</p>
+							<p class='ed-text-muted'>
+								Outside of code, I draw inspiration from video games, Japanese graphic design, and
+								the balance between structure and expression.
+							</p>
+							<div class='ed-link-row'>
+								<a class='ed-btn ed-btn--dark' href='/about'>
+									<span>More About Me</span>
+									<Icon name='arrow-up-right' size='1em' />
+								</a>
+								<a class='ed-inline-link' href='#title-6'>
+									<span>Career History</span>
+									<Icon name='arrow-down' size='1em' weight='regular' />
+								</a>
+							</div>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<!-- 6. Professional Experience Ledger (12-Track Primary + 3-Column Subgrid Prior) -->
+			<section class='ed-band' id='title-6' aria-labelledby='heading-6'>
+				<div class='vl-container' container-type='wide'>
+					<div class='vl-composition' vl-collapse='md'>
+						<div class='vl-grid ed-experience-intro' vl-cols='12'>
+							<div vl-col-span='5'>
+								<span class='ed-mono'>05 / Experience</span>
+								<h2 class='ed-heading ed-heading--tight' id='heading-6'>
+									{experience.heading}
+								</h2>
+							</div>
+							<div class='ed-align-end' vl-col-span='6' vl-offset='6'>
+								<p class='ed-lead'>{experience.intro}</p>
+							</div>
+						</div>
+					</div>
+
+					<!-- Featured Current Role -->
+					<article class='ed-role-featured'>
+						<div class='vl-composition' vl-collapse='md'>
+							<div class='vl-grid' vl-cols='12'>
+								<div vl-col-span='4'>
+									<span class='ed-mono'>{experience.featured.status}</span>
+									<h3>{experience.featured.company}</h3>
+									<p class='ed-mono'>{experience.featured.role}</p>
+								</div>
+								<div vl-col-span='7' vl-offset='5'>
+									<p class='ed-text-strong'>{experience.featured.summary}</p>
+									<ul class='ed-role-bullets'>
+										{experience.featured.highlights?.map((item) => (
+											<li>{item}</li>
+										))}
+									</ul>
+								</div>
+							</div>
+						</div>
+					</article>
+
+					<!-- Prior Roles 3-Column Subgrid -->
+					<div class='vl-composition' vl-collapse='md'>
+						<div class='vl-grid' vl-cols='3'>
+							{experience.previous.map((role, index) => (
+								<article class='ed-index-item' vl-subgrid='rows' vl-row-span='3'>
+									<span class='ed-mono'>
+										Prior Role · 0{index + 1}
+										{role.role ? ` · ${role.role}` : ''}
+									</span>
+									<h3>{role.company}</h3>
+									<p>{role.summary}</p>
+								</article>
+							))}
+						</div>
+					</div>
+				</div>
+			</section>
+			<!-- 7. Studies Preview (4-Column Vaelis Subgrid) -->
+			<section class='ed-band ed-band--alt' id='studies' aria-labelledby='heading-studies'>
+				<div class='vl-container' container-type='wide'>
+					<header class='ed-section-header'>
+						<div>
+							<span class='ed-mono'>06 / Studies</span>
+							<h2 class='ed-heading ed-heading--tight' id='heading-studies'>
+								Recent Studies
+							</h2>
+						</div>
+						<a class='ed-inline-link' href='/studies'>
+							<span>View All Studies</span>
+							<Icon name='arrow-up-right' size='1em' weight='regular' />
+						</a>
+					</header>
+
+					<div class='vl-composition' vl-collapse='md'>
+						<div class='vl-grid ed-study-preview' vl-cols='4'>
+							{featuredStudies.map((study) => (
+								<article class='ed-study-card'>
+									<a href={`/studies/${study.slug}`} aria-label={study.title}>
+										<div
+											class={`ed-media ed-media--${study.variant}`}
+											vl-ratio='4/3'
+											role='img'
+											aria-label={`${study.title} placeholder visual with 4:3 aspect ratio`}>
+											<span class='ed-media__tag'>{study.categoryLabel}</span>
+											<span class='ed-media__tag'>4:3</span>
+										</div>
+									</a>
+									<span class='ed-mono'>{study.year} · {study.categoryLabel}</span>
+									<h3>
+										<a href={`/studies/${study.slug}`}>{study.title}</a>
+									</h3>
+									<p>{study.summary}</p>
+								</article>
+							))}
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<!-- 8. Contact & Colophon -->
+		<footer class='ed-footer' id='contact' aria-labelledby='heading-7'>
+			<div class='vl-container' container-type='wide'>
+				<div class='vl-composition' vl-collapse='md'>
+					<div class='vl-grid' vl-cols='12'>
+						<div vl-col-span='5' class='vl-flow'>
+							<span class='ed-mono'>07 / Contact</span>
+							<h2 class='ed-heading' id='heading-7'>
+								{contact.heading}
+							</h2>
+							<p class='ed-lead'>{contact.copy}</p>
+						</div>
+						<div vl-col-span='6' vl-offset='6'>
+							<ul class='ed-contact-list'>
+								{visibleContactLinks.map((link) => (
+									<li>
+										<a
+											href={link.href}
+											target={link.external ? '_blank' : undefined}
+											rel={link.external ? 'noopener noreferrer' : undefined}>
+											<span class='ed-mono ed-icon-label'>
+												{contactIcons[link.label] && (
+													<Icon
+														name={contactIcons[link.label]}
+														size='1.15em'
+														weight='regular'
+													/>
+												)}
+												<span>{link.label}</span>
+											</span>
+											<span class='ed-contact-value'>
+												<span>{link.displayValue}</span>
+												<Icon name='arrow-up-right' size='0.95em' weight='regular' />
+											</span>
+										</a>
+									</li>
+								))}
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<div class='ed-footer__inner'>
+					<span class='ed-mono'>© 2027 Kaleb Berry · Kansas City, USA</span>
+					<span class='ed-mono'>Built with Astro &amp; Vaelis</span>
+				</div>
+			</div>
+		</footer>
+	</div>
 </BaseLayout>

@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navigation from '../../components/Navigation.astro';
+import Icon from '../../components/Icon.astro';
+import { publishedProjects } from '../../data/portfolio';
+
+const project = publishedProjects.find((item) => item.slug === 'kangae')!;
+const stages = [
+	{ step: '01', name: 'Understand', note: 'Clarify the problem, constraints, and real unknowns.' },
+	{ step: '02', name: 'Think', note: 'Compare approaches before reaching for generated output.' },
+	{ step: '03', name: 'Attempt', note: 'Keep active reasoning and decisions with the engineer.' },
+	{ step: '04', name: 'Test', note: 'Verify hypotheses with actual code, diffs, and browser evidence.' },
+	{ step: '05', name: 'Review', note: 'Separate real defects from tradeoffs and preferences.' },
+	{ step: '06', name: 'Reflect', note: 'Capture lessons so independent judgment grows stronger.' },
+];
+---
+
+<BaseLayout
+	title='Kangae — Selected Work | Kaleb Berry'
+	description={project.description}>
+	<div class='ed-page'>
+		<Navigation />
+
+		<main id='main-content'>
+			<section class='ed-subhero' aria-labelledby='kangae-heading'>
+				<div class='vl-container' container-type='wide'>
+					<nav class='ed-breadcrumb' aria-label='Breadcrumb'>
+						<a class='ed-mono' href='/'>Home</a>
+						<span class='ed-mono' aria-hidden='true'>/</span>
+						<a class='ed-mono' href='/#work'>Work</a>
+						<span class='ed-mono' aria-hidden='true'>/</span>
+						<span class='ed-mono'>Kangae</span>
+					</nav>
+
+					<div class='vl-composition' vl-collapse='md'>
+						<div class='vl-grid' vl-cols='12'>
+							<div vl-col-span='8'>
+								<span class='ed-mono'>Project 02 · {project.category}</span>
+								<h1 class='ed-subhero__title' id='kangae-heading'>
+									{project.name}
+								</h1>
+								<p class='ed-lead'>{project.description}</p>
+							</div>
+							<div class='ed-align-end' vl-col-span='3' vl-offset='9'>
+								<div class='ed-link-row'>
+									<a
+										class='ed-inline-link'
+										href={project.repositoryUrl}
+										target='_blank'
+										rel='noopener noreferrer'>
+										<span>Repository</span>
+										<Icon name='arrow-up-right' size='1em' weight='regular' />
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class='ed-band' aria-label='Project metadata and overview visual'>
+				<div class='vl-container' container-type='wide'>
+					<div class='vl-composition' vl-collapse='md'>
+						<div class='vl-grid ed-meta-row' vl-cols='4'>
+							<div class='ed-meta-item'>
+								<span class='ed-mono'>Principle</span>
+								<span class='ed-meta-item__value'>Think with AI, not through AI</span>
+							</div>
+							<div class='ed-meta-item'>
+								<span class='ed-mono'>Format</span>
+								<span class='ed-meta-item__value'>Portable .kangae/ Protocol</span>
+							</div>
+							<div class='ed-meta-item'>
+								<span class='ed-mono'>Contexts</span>
+								<span class='ed-meta-item__value'>Build · Study · Review</span>
+							</div>
+							<div class='ed-meta-item'>
+								<span class='ed-mono'>Status</span>
+								<span class='ed-meta-item__value'>Open Source</span>
+							</div>
+						</div>
+					</div>
+
+					<div class='vl-composition ed-mixed-divider' vl-collapse='md'>
+						<div class='vl-grid ed-mixed-row' vl-cols='12'>
+							<figure vl-col-span='8'>
+								<div
+									class='ed-media ed-media--dark'
+									vl-ratio='4/3'
+									role='img'
+									aria-label='Kangae protocol overview placeholder with 4:3 aspect ratio'>
+									<span class='ed-media__tag'>Kangae · Overview Plate</span>
+									<span class='ed-media__tag'>4:3</span>
+								</div>
+							</figure>
+							<figure class='ed-align-end' vl-col-span='4'>
+								<div
+									class='ed-media ed-media--silver'
+									vl-ratio='3/4'
+									role='img'
+									aria-label='Kangae workflow detail placeholder with 3:4 aspect ratio'>
+									<span class='ed-media__tag'>Kangae · Detail Plate</span>
+									<span class='ed-media__tag'>3:4</span>
+								</div>
+							</figure>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class='ed-band ed-band--alt' aria-labelledby='lifecycle-heading'>
+				<div class='vl-container' container-type='wide'>
+					<header class='ed-section-header'>
+						<div>
+							<span class='ed-mono'>01 / Lifecycle</span>
+							<h2 class='ed-heading ed-heading--tight' id='lifecycle-heading'>
+								Optional Stages
+							</h2>
+						</div>
+						<span class='ed-mono'>Six Flexible Checkpoints</span>
+					</header>
+
+					<div class='vl-composition' vl-collapse='md'>
+						<div class='vl-grid' vl-cols='3'>
+							{stages.map((stage) => (
+								<article class='ed-index-item' vl-subgrid='rows' vl-row-span='3'>
+									<span class='ed-mono'>Stage · {stage.step}</span>
+									<h3>{stage.name}</h3>
+									<p>{stage.note}</p>
+								</article>
+							))}
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class='ed-band' aria-labelledby='kangae-highlights'>
+				<div class='vl-container' container-type='wide'>
+					<div class='vl-composition' vl-collapse='md'>
+						<div class='vl-grid' vl-cols='12'>
+							<div vl-col-span='5' class='vl-flow'>
+								<span class='ed-mono'>02 / Highlights</span>
+								<h2 class='ed-heading' id='kangae-highlights'>
+									Protect Ownership
+								</h2>
+								<p class='ed-lead'>
+									Use AI aggressively for leverage and conservatively for cognition — keeping
+									understanding, debugging, and design judgment with the human.
+								</p>
+							</div>
+							<div vl-col-span='6' vl-offset='6'>
+								<ul class='ed-list-ruled'>
+									{project.highlights.map((highlight) => (
+										<li>{highlight}</li>
+									))}
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class='ed-footer'>
+			<div class='vl-container' container-type='wide'>
+				<div class='ed-next-bar'>
+					<div>
+						<span class='ed-mono'>Previous Project</span>
+						<h2 class='ed-heading ed-heading--tight'>Vaelis</h2>
+					</div>
+					<a class='ed-inline-link' href='/work/vaelis'>
+						<span>View Case Study</span>
+						<Icon name='arrow-up-right' size='1em' weight='regular' />
+					</a>
+				</div>
+				<div class='ed-footer__inner'>
+					<span class='ed-mono'>© 2027 Kaleb Berry · Kansas City, USA</span>
+					<span class='ed-mono'>Built with Astro &amp; Vaelis</span>
+				</div>
+			</div>
+		</footer>
+	</div>
+</BaseLayout>

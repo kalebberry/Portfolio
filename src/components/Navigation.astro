@@ -1,0 +1,72 @@
+---
+export interface NavLink {
+	label: string;
+	href: string;
+	external?: boolean;
+}
+
+interface Props {
+	brand?: string;
+	brandHref?: string;
+	brandAriaLabel?: string;
+	links?: NavLink[];
+	cta?: NavLink;
+	containerType?: string;
+	ariaLabel?: string;
+}
+
+const {
+	brand = 'KB.',
+	brandHref = '/',
+	brandAriaLabel = 'Kaleb Berry — Home',
+	links = [
+		{ label: 'Work', href: '/#work' },
+		{ label: 'About', href: '/about' },
+		{ label: 'Studies', href: '/studies' },
+		{ label: 'Contact', href: '/#contact' },
+	],
+	cta = {
+		label: 'Résumé',
+		href: '/assets/KalebBerry-Resume.pdf',
+		external: true,
+	},
+	containerType = 'wide',
+	ariaLabel = 'Primary',
+} = Astro.props;
+---
+
+<header class='site-nav'>
+	<div class='vl-container' container-type={containerType}>
+		<div class='site-nav__bar'>
+			<a class='site-nav__brand' href={brandHref} aria-label={brandAriaLabel}>
+				{brand}
+			</a>
+
+			<nav class='site-nav__menu' aria-label={ariaLabel}>
+				<ul class='site-nav__list'>
+					{links.map((link) => (
+						<li>
+							<a
+								class='site-nav__link'
+								href={link.href}
+								target={link.external ? '_blank' : undefined}
+								rel={link.external ? 'noopener noreferrer' : undefined}>
+								{link.label}
+							</a>
+						</li>
+					))}
+				</ul>
+			</nav>
+
+			{cta && (
+				<a
+					class='site-nav__cta'
+					href={cta.href}
+					target={cta.external ? '_blank' : undefined}
+					rel={cta.external ? 'noopener noreferrer' : undefined}>
+					<span>{cta.label}</span>
+				</a>
+			)}
+		</div>
+	</div>
+</header>

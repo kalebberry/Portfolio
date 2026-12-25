@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navigation from '../../components/Navigation.astro';
+import Icon from '../../components/Icon.astro';
+import { studies, type StudyEntry } from '../../data/studies';
+
+export function getStaticPaths() {
+	return studies.map((study) => {
+		const sameCategory = studies.filter(
+			(item) => item.slug !== study.slug && item.category === study.category
+		);
+		const otherStudies = studies.filter(
+			(item) => item.slug !== study.slug && item.category !== study.category
+		);
+		const relatedStudies = [...sameCategory, ...otherStudies].slice(0, 2);
+
+		return {
+			params: { slug: study.slug },
+			props: { study, relatedStudies },
+		};
+	});
+}
+
+interface Props {
+	study: StudyEntry;
+	relatedStudies: StudyEntry[];
+}
+
+const { study, relatedStudies } = Astro.props;
+---
+
+<BaseLayout title={`${study.title} — Studies | Kaleb Berry`} description={study.summary}>
+	<div class='ed-page'>
+		<Navigation />
+
+		<main id='main-content'>
+			<!-- 1. Introduction -->
+			<section class='ed-subhero' aria-labelledby='study-heading'>
+				<div class='vl-container' container-type='wide'>
+					<nav class='ed-breadcrumb' aria-label='Breadcrumb'>
+						<a class='ed-mono' href='/'>Home</a>
+						<span class='ed-mono' aria-hidden='true'>/</span>
+						<a class='ed-mono' href='/studies'>Studies</a>
+						<span class='ed-mono' aria-hidden='true'>/</span>
+						<span class='ed-mono'>{study.categoryLabel}</span>
+					</nav>
+
+					<div class='vl-composition' vl-collapse='md'>
+						<div class='vl-grid' vl-cols='12'>
+							<div vl-col-span='9'>
+								<span class='ed-mono'>{study.categoryLabel} · {study.year}</span>
+								<h1 class='ed-subhero__title' id='study-heading'>
+									{study.title}
+								</h1>
+								<p class='ed-lead'>{study.summary}</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- 2. Intent -->
+			<section class='ed-band' aria-labelledby='intent-heading'>
+				<div class='vl-container' container-type='wide'>
+					<div class='vl-composition' vl-collapse='md'>
+						<div class='vl-grid ed-meta-row' vl-cols='3'>
+							<div class='ed-meta-item'>
+								<span class='ed-mono'>Category</span>
+								<span class='ed-meta-item__value'>{study.categoryLabel}</span>
+							</div>
+							<div class='ed-meta-item'>
+								<span class='ed-mono'>Focus</span>
+								<span class='ed-meta-item__value'>{study.focus}</span>
+							</div>
+							<div class='ed-meta-item'>
+								<span class='ed-mono'>Year</span>
+								<span class='ed-meta-item__value'>{study.year}</span>
+							</div>
+						</div>
+					</div>
+
+					<div class='vl-composition ed-mixed-divider' vl-collapse='md'>
+						<div class='vl-grid' vl-cols='12'>
+							<div vl-col-span='4'>
+								<span class='ed-mono'>01 / Intent</span>
+								<h2 class='ed-heading ed-heading--tight' id='intent-heading'>
+									Intent
+								</h2>
+							</div>
+							<div vl-col-span='7' vl-offset='5'>
+								<p class='ed-lead'>{study.context}</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- 3. Experiment / Interactive Demo -->
+			<section class='ed-band ed-band--alt' aria-labelledby='experiment-heading'>
+				<div class='vl-container' container-type='wide'>
+					<header class='ed-section-header'>
+						<div>
+							<span class='ed-mono'>02 / Experiment</span>
+							<h2 class='ed-heading ed-heading--tight' id='experiment-heading'>
+								Experiment &amp; Demo
+							</h2>
+						</div>
+						<span class='ed-mono'>Interactive Slot · 16:9</span>
+					</header>
+
+					<figure class='ed-experiment-frame'>
+						<div
+							class={`ed-media ed-media--${study.variant}`}
+							vl-ratio='16/9'
+							role='img'
+							aria-label={`${study.title} experiment or interactive demo placeholder with 16:9 aspect ratio`}>
+							<span class='ed-media__tag'>Interactive Demo / Prototype</span>
+							<span class='ed-media__tag'>16:9</span>
+						</div>
+					</figure>
+				</div>
+			</section>
+
+			<!-- 4. Observations -->
+			<section class='ed-band' aria-labelledby='observations-heading'>
+				<div class='vl-container' container-type='wide'>
+					<div class='vl-composition' vl-collapse='md'>
+						<div class='vl-grid' vl-cols='12'>
+							<div vl-col-span='5' class='vl-flow'>
+								<span class='ed-mono'>03 / Observations</span>
+								<h2 class='ed-heading' id='observations-heading'>
+									Observations
+								</h2>
+								<p class='ed-lead'>{study.takeaway}</p>
+							</div>
+							<div vl-col-span='6' vl-offset='6'>
+								<ul class='ed-list-ruled'>
+									{study.exploration.map((note) => (
+										<li>{note}</li>
+									))}
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- 5. Related Studies -->
+			<section class='ed-band ed-band--alt' aria-labelledby='related-heading'>
+				<div class='vl-container' container-type='wide'>
+					<header class='ed-section-header'>
+						<div>
+							<span class='ed-mono'>04 / Related</span>
+							<h2 class='ed-heading ed-heading--tight' id='related-heading'>
+								Related Studies
+							</h2>
+						</div>
+						<a class='ed-inline-link' href='/studies'>
+							<span>All Studies</span>
+							<Icon name='arrow-up-right' size='1em' weight='regular' />
+						</a>
+					</header>
+
+					<div class='vl-composition' vl-collapse='md'>
+						<div class='vl-grid' vl-cols='2'>
+							{relatedStudies.map((related) => (
+								<article class='ed-study-card'>
+									<a href={`/studies/${related.slug}`} aria-label={related.title}>
+										<div
+											class={`ed-media ed-media--${related.variant}`}
+											vl-ratio='4/3'
+											role='img'
+											aria-label={`${related.title} placeholder plate with 4:3 aspect ratio`}>
+											<span class='ed-media__tag'>{related.categoryLabel}</span>
+											<span class='ed-media__tag'>4:3</span>
+										</div>
+									</a>
+									<span class='ed-mono'>{related.year} · {related.focus}</span>
+									<h3>
+										<a href={`/studies/${related.slug}`}>{related.title}</a>
+									</h3>
+									<p>{related.summary}</p>
+								</article>
+							))}
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class='ed-footer'>
+			<div class='vl-container' container-type='wide'>
+				<div class='ed-footer__inner'>
+					<span class='ed-mono'>© 2027 Kaleb Berry · Kansas City, USA</span>
+					<span class='ed-mono'>Built with Astro &amp; Vaelis</span>
+				</div>
+			</div>
+		</footer>
+	</div>
+</BaseLayout>

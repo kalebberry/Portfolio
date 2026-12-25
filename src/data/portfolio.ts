@@ -70,7 +70,7 @@ export const allProjects: ProjectEntry[] = [
     category: "Developer Experience / Human-Centered AI",
     headline: "Think with AI, not through AI.",
     description:
-      "An exploration of how artificial intelligence can support human reasoning, learning, and engineering ownership without replacing them.",
+      "A portable .kangae/ protocol for thinking with AI — keeping reasoning, debugging, and engineering ownership with the developer across Build, Study, and Review.",
     highlights: [
       "Portable .kangae/ protocol adaptable across Build, Study, and Review contexts",
       "Anti-deskilling checks: proof of understanding, takeover detection, and assistance debt",

@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@astrojs/vue": "^7.1.6",
+    "@phosphor-icons/web": "^2.1.2",
     "astro": "^7.4.13",
     "gsap": "^3.13.0",
     "pinia": "^3.0.3",
